@@ -261,7 +261,7 @@ details.mod code{font-size:12px;overflow-wrap:anywhere}
       <p class="msg" id="msg" role="status"></p>
       <textarea id="out" readonly hidden aria-label="Copied text" style="font:12px ui-monospace,monospace"></textarea>
     </div>
-    <div class="opt"><h3 data-i="import_h">Import</h3><textarea id="imp" rows="2" data-ph="import_ph" aria-label="Import"></textarea><div class="addrow"><button class="btn" data-a="import" data-i="import_btn">Import</button></div></div>
+    <div class="opt"><h3 data-i="import_h">Import</h3><textarea id="imp" rows="2" data-ph="import_ph" aria-label="Import"></textarea><div class="addrow" style="gap:10px;flex-wrap:wrap"><button class="btn" data-a="import" data-i="import_btn">Import</button><button class="btn" data-a="loadSample" data-i="load_sample">Load the example</button></div></div>
     <details class="mod"><summary data-i="mod_h">For modders</summary><p data-i="mod_p"></p><ul id="modList" style="padding-left:18px"></ul></details>
   </div>
   <div class="pvw">
@@ -317,7 +317,7 @@ footer p{margin:0 0 8px}footer a{color:var(--pinkd)}
   <div class="flegal"><strong data-i="f1">Fan-made, unofficial website</strong><p data-i="f2"></p><p data-i="f3"></p></div>
 </div></footer>
 
-<script src="lang.js?v=d2be3183"></script>
+<script src="lang.js?v=fa17a723"></script>
 <script src="flags.js?v=4803fe80"></script>
 <script src="gamedata.js?v=d8078333"></script>
 <script src="mods.js?v=d62876e9"></script>
@@ -393,6 +393,8 @@ Object.assign(T.en,{"o_h": "Success and failure", "o_p": "At the end of the gene
 Object.assign(T.fr,{"o_h": "Succès et échec", "o_p": "À la fin de la génération, le mod Legacy Challenge Tracker compte les objectifs atteints. Un succès ou un échec donne au prochain héritier un trait d’héritage ou une caractéristique. Entre les deux, il ne se passe rien.", "o_good": "Succès", "o_bad": "Échec", "o_win": "Quand au moins", "o_lose": "Quand moins de", "o_goals": "{n} objectifs sont atteints", "o_off": "Désactivé", "o_rew": "Le prochain héritier reçoit", "o_pen": "Le prochain héritier reçoit", "o_rew_none": "Aucune récompense", "o_pen_none": "Aucune pénalité", "o_pick_good": "Récompense du prochain héritier", "o_pick_bad": "Pénalité du prochain héritier", "o_leg": "Traits d’héritage", "o_leg_p": "Ajoutés au profil de l’héritier par le mod, sans rien retirer.", "o_char_p": "Remplace une des deux caractéristiques de l’héritier : le joueur choisit laquelle en jeu. Une caractéristique pour ados attend que l’héritier en soit un.", "o_rand_trait": "Trait d’héritage au hasard", "o_rand_char": "Caractéristique au hasard", "o_last": "C’est la dernière génération : son résultat conclut simplement l’histoire.", "o_all": "Utiliser ces réglages pour toutes les générations"});
 Object.assign(T.en,{"mod_rm_h": "Remove {m}?", "mod_rm_p": "Your challenge uses this mod in these places. If you remove it, each one goes back to its default:", "mod_rm_slot": "a third characteristic", "mod_rm_free": "Back to free choice", "mod_rm_del": "Removed", "mod_rm_keep": "Keep the mod", "mod_rm_ok": "Remove anyway", "mod_rm_done": "{m} removed. Its content went back to the defaults."});
 Object.assign(T.fr,{"mod_rm_h": "Retirer {m} ?", "mod_rm_p": "Ton challenge utilise ce mod à ces endroits. Si tu le retires, chacun revient à sa valeur par défaut :", "mod_rm_slot": "une troisième caractéristique", "mod_rm_free": "Revient à « Au choix »", "mod_rm_del": "Retiré", "mod_rm_keep": "Garder le mod", "mod_rm_ok": "Retirer quand même", "mod_rm_done": "{m} retiré. Son contenu est revenu aux valeurs par défaut."});
+Object.assign(T.en,{"load_sample": "Load the example", "sample_loaded": "Example loaded. Press Undo to get your challenge back."});
+Object.assign(T.fr,{"load_sample": "Charger l'exemple", "sample_loaded": "Exemple chargé. Clique sur Annuler pour retrouver ton challenge."});
 Object.assign(T.en,{game_chars:'Base game',game_lives:'Base game',car_full:'Full-time jobs',car_part:'Part-time jobs',car_teen:'Teen part-time jobs',edu:'Education',club:'School club',pick_career:'Choose a career',pick_edu:'Choose an education',other_career:'Another career',edu_high:'High school only',edu_none:'No university',edu_uni:'University: {m}',no_club:'No club',t_grade:'School grade',s_grade:'Get {grade} at school',t_graduate:'University degree',s_graduate:'Graduate from university in {major}',t_club:'School club',s_club:'Join the {club} club',p_grade:'Grade',p_major:'Major',p_club:'Club',p_identity:'Identity',p_domain:'Expectation',p_tier:'Stage',p_heist:'Heist',mods_in:'Mods with built-in content',mods_in_p:'Turn on the mods your challenge uses: their content appears in the pickers, and some add goals the mod can track in game.',mod_goals:'Tracked by {m}',needs_mod:'{c} needs the {m} mod.',age_teen:'teen+',age_baby:'baby',age_child:'child',age_adult:'adult',lvl:'Level {n}',rank_of:'{r} (level {n})'});
 Object.assign(T.fr,{game_chars:'Jeu de base',game_lives:'Jeu de base',car_full:'Emplois à temps plein',car_part:'Emplois à temps partiel',car_teen:'Petits boulots ados',edu:'Études',club:'Club scolaire',pick_career:'Choisis une carrière',pick_edu:'Choisis des études',other_career:'Autre carrière',edu_high:'Lycée seulement',edu_none:'Pas d’université',edu_uni:'Université : {m}',no_club:'Aucun club',t_grade:'Note à l’école',s_grade:'Avoir {grade} à l’école',t_graduate:'Diplôme universitaire',s_graduate:'Obtenir son diplôme universitaire en {major}',t_club:'Club scolaire',s_club:'Rejoindre le club {club}',p_grade:'Note',p_major:'Spécialité',p_club:'Club',p_identity:'Identité',p_domain:'Attente',p_tier:'Palier',p_heist:'Braquage',mods_in:'Mods avec contenu intégré',mods_in_p:'Active les mods utilisés par ton challenge : leur contenu apparaît dans les choix, et certains ajoutent des objectifs que le mod pourra suivre en jeu.',mod_goals:'Suivi par {m}',needs_mod:'{c} nécessite le mod {m}.',age_teen:'ado+',age_baby:'bébé',age_child:'enfant',age_adult:'adulte',lvl:'Niveau {n}',rank_of:'{r} (niveau {n})'});
 const LANGS=[['en','English'],['fr','Français'],['de','Deutsch'],['es','Español'],['it','Italiano'],['pt','Português (Brasil)'],['ru','Русский'],['ja','日本語'],['ko','한국어'],['zh','简体中文']];
@@ -777,7 +779,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.langdd'))langOpen(f
 window.addEventListener('hashchange',route);
 function act(a,b){const v=b.dataset?.v,g=S.gens[cur];
  if(a==='langOpen'){langOpen($('langList').hidden);return}
- if(a==='lang'){langOpen(false);$('langBtn').focus();if(!T[v])return;lang=v;all();if(PK)rPk();if(DLG.open)rDlg();return}
+ if(a==='lang'){langOpen(false);$('langBtn').focus();if(!T[v])return;lang=v;if(S.sample&&!S.pub){S=fix(sample(lang==='fr'));S.sample=true}all();if(PK)rPk();if(DLG.open)rDlg();return}
  if(a==='undo'){if(!undo.length)return;S=JSON.parse(undo.pop());$('undo').disabled=!undo.length;all();return}
  if(a==='go'){cur=+b.dataset.g;rLine();rEd();return}
  if(a==='pick'){openPk(b.dataset.k);return}
@@ -812,7 +814,8 @@ function act(a,b){const v=b.dataset?.v,g=S.gens[cur];
  if(a==='stkDel'){const l=getStk(PS.page);if(!l||PS.sel==null)return;snap();l.splice(PS.sel,1);PS.sel=null;save();rPv();return}
  if(a==='stkRm'){snap();S.custom=S.custom.filter(c=>c.id!==v);S.coverStk=S.coverStk.filter(s=>s.id!==v);S.gens.forEach(g=>g.stk=g.stk.filter(s=>s.id!==v));PS.sel=null;save();rPv();return}
  if(a==='gtype'){PK.type=v;PK.p={...GT[v].p};rPk();return}
- if(a==='new'){if(Date.now()-armed>3000){armed=Date.now();b.textContent=t('sure');setTimeout(()=>b.textContent=t('new'),3000);return}b.textContent=t('new');snap();const st=S.style;S=fix({gens:[blank(0)],style:st});cur=0;location.hash='#challenge';all();scrollTo({top:0});$('title').focus();return}
+ if(a==='loadSample'){snap();S=fix(sample(lang==='fr'));S.sample=true;cur=0;all();msg(t('sample_loaded'));return}
+ else if(a==='new'){if(Date.now()-armed>3000){armed=Date.now();b.textContent=t('sure');setTimeout(()=>b.textContent=t('new'),3000);return}b.textContent=t('new');snap();const st=S.style;S=fix({gens:[blank(0)],style:st});cur=0;location.hash='#challenge';all();scrollTo({top:0});$('title').focus();return}
  if(a==='import'){try{const o=fix(JSON.parse($('imp').value));delete o.pub;if(!Array.isArray(o.gens))throw 0;snap();S=o;cur=0;$('imp').value='';all();msg(t('imported'))}catch(err){msg(t('import_err'))}return}
  snap();
  if(a==='diff')S.diff=v;
@@ -841,7 +844,7 @@ function act(a,b){const v=b.dataset?.v,g=S.gens[cur];
   if(a==='gaddB'){g.goals.push({k:'b',type:PK.type,p:{...PK.p}});S.sample=false;save();closePk();return}
   if(a==='gaddC'){const x=($('gtxt').value||'').trim();if(!x)return;g.goals.push({k:'c',t:x});S.sample=false;save();closePk();return}}
  hard()}
-const start=d=>{try{lang=d?.lang||localStorage.getItem('zoiLegacy.lang')||(navigator.language||'en').slice(0,2).toLowerCase()}catch(e){lang='en'}if(!T[lang])lang='en';const sv=d?.S||load();S=fix(sv||sample(lang==='fr'));if(!sv)S.sample=true;route();all();bootAcc()};
+const start=d=>{try{lang=d?.lang||localStorage.getItem('zoiLegacy.lang')||(navigator.language||'en').slice(0,2).toLowerCase()}catch(e){lang='en'}if(!T[lang])lang='en';let sv=d?.S||load();if(sv&&sv.sample&&!sv.pub)sv=null;/* an untouched sample is always the latest version of the sample */S=fix(sv||sample(lang==='fr'));if(!sv)S.sample=true;route();all();bootAcc()};
 fetch('icons/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&typeof m==='object'){for(const k in m)if(typeof m[k]==='string'&&/^icons\/[\w\-./ ]+\.(png|webp|svg|jpg)$/i.test(m[k]))GAME_ICONS[k]=m[k];if(S)all()}}).catch(()=>{});
 window.claude?.hot?.snapshot?.(()=>({S,lang}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);

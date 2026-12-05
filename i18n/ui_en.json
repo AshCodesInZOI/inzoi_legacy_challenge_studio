@@ -330,6 +330,8 @@
  "mod_rm_keep": "Keep the mod",
  "mod_rm_ok": "Remove anyway",
  "mod_rm_done": "{m} removed. Its content went back to the defaults.",
+ "load_sample": "Load the example",
+ "sample_loaded": "Example loaded. Press Undo to get your challenge back.",
  "game_chars": "Base game",
  "game_lives": "Base game",
  "car_full": "Full-time jobs",

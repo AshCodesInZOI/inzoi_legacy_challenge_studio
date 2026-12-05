@@ -374,7 +374,9 @@
   "mod_rm_del": "Removido",
   "mod_rm_keep": "Manter o mod",
   "mod_rm_ok": "Remover mesmo assim",
-  "mod_rm_done": "{m} removido. O conteúdo dele voltou ao padrão."
+  "mod_rm_done": "{m} removido. O conteúdo dele voltou ao padrão.",
+  "load_sample": "Carregar o exemplo",
+  "sample_loaded": "Exemplo carregado. Clique em Desfazer para recuperar seu desafio."
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Panelinhas, reputação, drama escolar e missões",

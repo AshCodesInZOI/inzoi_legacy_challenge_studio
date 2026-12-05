@@ -374,7 +374,9 @@
   "mod_rm_del": "Entfernt",
   "mod_rm_keep": "Mod behalten",
   "mod_rm_ok": "Trotzdem entfernen",
-  "mod_rm_done": "{m} entfernt. Ihr Inhalt wurde auf die Standardwerte zurückgesetzt."
+  "mod_rm_done": "{m} entfernt. Ihr Inhalt wurde auf die Standardwerte zurückgesetzt.",
+  "load_sample": "Beispiel laden",
+  "sample_loaded": "Beispiel geladen. Mit Rückgängig bekommst du deine Challenge zurück."
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Cliquen, Ruf, Schuldrama und Missionen",

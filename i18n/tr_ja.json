@@ -374,7 +374,9 @@
   "mod_rm_del": "削除",
   "mod_rm_keep": "MODを残す",
   "mod_rm_ok": "それでも外す",
-  "mod_rm_done": "{m} を外しました。内容は初期設定に戻りました。"
+  "mod_rm_done": "{m} を外しました。内容は初期設定に戻りました。",
+  "load_sample": "サンプルを読み込む",
+  "sample_loaded": "サンプルを読み込みました。元に戻すで自分のチャレンジに戻れます。"
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "グループ、評判、学校のドラマ、ミッション",
