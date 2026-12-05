@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>inZOI Legacy Challenge Studio</title>
+<meta name="description" content="Create, print and share legacy challenges for inZOI. Unofficial fan site.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f48fb1">
+<meta property="og:title" content="inZOI Legacy Challenge Studio">
+<meta property="og:description" content="Create, print and share legacy challenges for inZOI. Unofficial fan site.">
+<meta property="og:image" content="https://ashcodesinzoi.github.io/inzoi_legacy_challenge_studio/logo-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Pacifico&family=Chewy&family=Caveat:wght@600;700&family=Quicksand:wght@500;700&family=Patrick+Hand&display=swap">
 <style>
@@ -36,7 +44,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--pink);outline:0}
 .nav{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:2px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:10px max(4vw,16px)}
 .logo{font:700 clamp(17px,2.2vw,21px)/1.1 Fredoka,sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
-.logo svg{width:32px;height:32px}.logo b{color:var(--pinkd)}
+.logo svg,.logo img{width:38px;height:38px;flex:none}.logo b{color:var(--pinkd)}
 .tabs{display:flex;gap:4px;background:var(--soft);border-radius:999px;padding:4px}
 .tabs a{text-decoration:none;color:var(--ink);font:600 15px Fredoka;padding:9px 16px;border-radius:999px;white-space:nowrap}
 .tabs a.on{background:var(--paper);box-shadow:0 2px 0 var(--line)}
@@ -46,7 +54,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--pink);outline:0}
 @media(max-width:700px){.tabs{order:3;width:100%;justify-content:space-between}.tabs a{flex:1;text-align:center;padding:9px 6px}}
 </style>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#challenge"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41C10 32 5 24 5 17a9.5 9.5 0 0 1 19-3 9.5 9.5 0 0 1 19 3c0 7-5 15-19 24z" fill="#ffb3c7" stroke="#4a3846" stroke-width="3" stroke-linejoin="round"/><ellipse cx="14" cy="16" rx="3" ry="2" fill="#fff"/></svg>inZOI <b>Legacy Challenge</b> Studio</a>
+  <a class="logo" href="#challenge"><img src="logo.svg" alt="" width="38" height="38">inZOI <b>Legacy Challenge</b> Studio</a>
   <nav class="tabs"><a href="#challenge" data-i="nav_ch">Challenge</a><a href="#generations" data-i="nav_gen">Generations</a><a href="#export" data-i="nav_exp">Export</a><a href="#community" data-i="nav_com">Community</a></nav>
   <div class="lang" role="group" aria-label="Language"><button data-a="lang" data-v="en">EN</button><button data-a="lang" data-v="fr">FR</button></div>
   <div class="navb"><button class="btn" id="accb" data-a="acc" hidden>Sign in</button><button class="btn" id="undo" data-a="undo" data-i="undo" disabled>Undo</button><button class="btn" id="newb" data-a="new" data-i="new">New</button></div>

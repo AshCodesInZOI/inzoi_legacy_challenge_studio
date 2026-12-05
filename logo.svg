@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>inZOI Legacy Challenge Studio</title>
+  <!-- badge -->
+  <circle cx="256" cy="256" r="240" fill="#fff0f5" stroke="#4a3846" stroke-width="16"/>
+  <circle cx="256" cy="256" r="208" fill="none" stroke="#f9c9d8" stroke-width="8" stroke-dasharray="4 22" stroke-linecap="round"/>
+  <!-- heart -->
+  <path d="M256 418C146 350 104 290 104 232a72 72 0 0 1 152-30 72 72 0 0 1 152 30c0 58-42 118-152 186z"
+        fill="#ffb3c7" stroke="#4a3846" stroke-width="16" stroke-linejoin="round"/>
+  <ellipse cx="166" cy="214" rx="20" ry="13" fill="#fff" opacity=".85" transform="rotate(-30 166 214)"/>
+  <!-- family tree: trunk and branches -->
+  <path d="M256 372V250M256 300l-46-34M256 282l44-30" fill="none" stroke="#4a3846" stroke-width="13" stroke-linecap="round"/>
+  <!-- three generations -->
+  <circle cx="256" cy="238" r="24" fill="#ffe58f" stroke="#4a3846" stroke-width="11"/>
+  <circle cx="204" cy="262" r="20" fill="#cdb8ff" stroke="#4a3846" stroke-width="11"/>
+  <circle cx="306" cy="248" r="20" fill="#b8e6c1" stroke="#4a3846" stroke-width="11"/>
+  <!-- crown -->
+  <g transform="rotate(-14 256 110)">
+    <path d="M206 134l-8-56 30 26 28-40 28 40 30-26-8 56z" fill="#ffe58f" stroke="#4a3846" stroke-width="12" stroke-linejoin="round"/>
+    <circle cx="256" cy="120" r="7" fill="#f48fb1"/>
+  </g>
+  <!-- sparkles -->
+  <path d="M400 128c3 16 8 21 24 24-16 3-21 8-24 24-3-16-8-21-24-24 16-3 21-8 24-24z" fill="#fff3b0" stroke="#4a3846" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M108 340c2 10 5 13 15 15-10 2-13 5-15 15-2-10-5-13-15-15 10-2 13-5 15-15z" fill="#a8dcf0" stroke="#4a3846" stroke-width="7" stroke-linejoin="round"/>
+</svg>
