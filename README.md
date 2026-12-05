@@ -57,6 +57,12 @@ apikey: <publishable key>
 
 `data` is the same JSON as the **Copy challenge code** button: schema `zoi-legacy-challenge`, version 2. Built-in goals have `k: "b"`, a `type` and parameters the mod can track (`money`, `home`, `skill`, `career`, `ambition`, `children`, `marry`, `friends`, `city`); custom goals have `k: "c"` and plain text. `credits` lists the earlier creators (`name`, `title`).
 
+More built-in goal types: `grade`, `graduate`, `club`, and the goal types of the mods turned on in `modsOn` (defined in `mods.js`: `hsl_*` High School Life, `fl_*` Family Life, `ro_*` Relationships Overhaul, `oc_*` ZoiWorks Organized Crime, `ls_*` ZoiWorks Love Stories). Each generation has `edu` (`high`, `major1`, `major2`, `major3`, `none`) and `club`.
+
+## Game data
+
+`gamedata.js` holds the real names of traits, characteristics, desired lives, ambitions, skills, careers (with their ranks), schools, majors and clubs, in English and French. It is generated from the inZOI ModKit by `tools/fetch_legacy_rows.py` and `tools/build_legacy_data.py` (in the AshCodes mods workspace). `mods.js` lists the mods with built-in content; ZoiWorks names come from their CurseForge pages.
+
 ## Legal
 
 inZOI Legacy Challenge Studio is a community fan project. It is not affiliated with, endorsed or sponsored by KRAFTON, Inc. or inZOI Studio. inZOI and its content are trademarks and property of KRAFTON, Inc.
