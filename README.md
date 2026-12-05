@@ -5,7 +5,7 @@ A fan-made, unofficial web app to create legacy challenges for inZOI, export the
 It is a single static page (`index.html`), hosted on GitHub Pages. The Community tab uses a free [Supabase](https://supabase.com) project.
 
 - **Without an account**: create challenges, download PDFs, browse and open community challenges.
-- **With a free account** (a code sent by email, no password): publish, like, report, and delete your own challenges.
+- **With an account** (sign in with Discord or Google, then choose a creator name): publish, like, report, and delete your own challenges.
 - **Credits**: when someone opens a community challenge, changes it and publishes it, every creator it comes from is credited ("Based on the work of ..."). The database computes the credits itself, so the browser cannot remove them.
 
 ## Put the site online (GitHub Pages)
@@ -14,35 +14,32 @@ It is a single static page (`index.html`), hosted on GitHub Pages. The Community
 
 ## Set up Supabase
 
+Site address used below: `https://ashcodesinzoi.github.io/inzoi_legacy_challenge_studio/`.
+Supabase callback used below: `https://bgbctaptxkhaufdcmzhe.supabase.co/auth/v1/callback`.
+
 1. **SQL Editor > New query**: paste `supabase/schema.sql`, then **Run**. Run it again after each update of this file (it is safe to run twice).
-2. **Authentication > Sign In / Providers**: **Email** on, **Allow anonymous sign-ins** off.
-3. **Authentication > Emails > Templates**: in **Magic Link** and in **Confirm signup**, make the email show the code, for example:
-   ```html
-   <h2>Your Legacy Challenge Studio code</h2>
-   <p>Enter this code on the site: <strong>{{ .Token }}</strong></p>
-   <p>If you did not ask for it, ignore this email.</p>
-   ```
-4. **Authentication > Emails > SMTP Settings**: Supabase's built-in email only reaches the members of your Supabase team, so other players would never get their code. Add an SMTP server, for example Brevo (free, 300 emails a day): create a Brevo account, add and verify your sender address (**Senders, domains & dedicated IPs**), then in **SMTP & API > SMTP** copy the server (`smtp-relay.brevo.com`, port `587`), the login and an SMTP key into Supabase. In **Authentication > Rate Limits** you can then raise the number of emails per hour.
-5. **Project Settings > API Keys**: put the Project URL (`https://<id>.supabase.co`) and the **publishable** key in `config.js`. Never the secret / service_role key.
+2. **Authentication > URL Configuration**: **Site URL** = the site address; in **Redirect URLs** add the site address too.
+3. **Authentication > Sign In / Providers**: leave **Allow anonymous sign-ins** off. Email can stay on, the site does not use it.
+4. **Discord**: on [discord.com/developers/applications](https://discord.com/developers/applications), open an application (a new one, or the one of your bot), **OAuth2**: copy the **Client ID**, reset and copy the **Client Secret**, and add the Supabase callback in **Redirects**. In Supabase, **Sign In / Providers > Discord**: turn it on, paste the ID and the secret, save.
+5. **Google**: on [console.cloud.google.com](https://console.cloud.google.com), create a project, then **APIs & Services > OAuth consent screen** (External, app name, your email; publish it), then **Credentials > Create credentials > OAuth client ID**, type **Web application**, **Authorized redirect URIs** = the Supabase callback. In Supabase, **Sign In / Providers > Google**: turn it on, paste the client ID and secret, save.
+6. **Project Settings > API Keys**: the Project URL (`https://<id>.supabase.co`) and the **publishable** key go in `config.js`. Never the secret / service_role key.
 
-## Report alerts by email
+## Report alerts in Discord
 
-Each report is saved with its reason and details, and a challenge is hidden automatically after 5 reports. To also get an email for each report, the database sends one through the Brevo API:
+Each report is saved with its reason and details, and a challenge is hidden automatically after 5 reports. The database also posts each report in a Discord channel:
 
-1. In Brevo, **SMTP & API > API Keys**: create an API key.
-2. In Supabase, **SQL Editor**, run once (with your own values):
+1. In Discord, on a private channel (for example `moderator-only`): **Edit Channel > Integrations > Webhooks > New Webhook**, then **Copy Webhook URL**.
+2. In Supabase, **SQL Editor**, run once with your URL:
    ```sql
-   select vault.create_secret('xkeysib-...your key...', 'brevo_api_key');
-   select vault.create_secret('you@example.com', 'alert_email');   -- where alerts go
-   select vault.create_secret('you@example.com', 'alert_sender');  -- a sender verified in Brevo
+   select vault.create_secret('https://discord.com/api/webhooks/...', 'discord_webhook');
    ```
-3. Report a challenge from the site to check it. If no email comes, look at the table `net._http_response` in the SQL Editor (`select * from net._http_response order by created desc limit 5;`).
+3. Report a challenge from the site to check it. If nothing comes: `select * from net._http_response order by created desc limit 5;`
 
 To moderate: **Table Editor > challenges**, set `hidden` to true or false, or delete the row. Reports are in the `reports` table.
 
 ## What the database allows
 
-- Anyone can read published challenges and creator names. Emails are never public.
+- Anyone can read published challenges and creator names. Nothing else about an account is public.
 - Publishing, liking and reporting need an account with a creator name (unique, 2 to 30 characters).
 - An account can publish up to 5 challenges a day, and update or delete only its own.
 - One like and one report per account and challenge.

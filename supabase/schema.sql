@@ -2,7 +2,7 @@
 -- Run in the Supabase dashboard: SQL Editor > New query > paste > Run.
 -- Safe to run again: it creates what is missing and replaces rules and functions.
 --
--- Accounts: people sign in with a code sent to their email (no password).
+-- Accounts: people sign in with Discord or Google (Supabase Auth providers).
 -- Without an account you can still create challenges and download PDFs;
 -- publishing, liking and reporting need an account and a display name.
 
@@ -170,37 +170,37 @@ drop trigger if exists reports_count on public.reports;
 create trigger reports_count after insert on public.reports
   for each row execute function public.bump_reports();
 
--- Email alert for each report, sent with Brevo (see README, "Report alerts").
--- Does nothing until the three Vault secrets exist.
+-- Alert in a Discord channel for each report (see README, "Report alerts").
+-- Does nothing until the Vault secret 'discord_webhook' exists.
 create or replace function public.report_alert() returns trigger
 language plpgsql security definer set search_path = public, extensions as $$
-declare k text; dest text; sender text; c record; who text;
+declare hook text; c record; who text; msg text;
 begin
-  select decrypted_secret into k      from vault.decrypted_secrets where name = 'brevo_api_key';
-  select decrypted_secret into dest   from vault.decrypted_secrets where name = 'alert_email';
-  select decrypted_secret into sender from vault.decrypted_secrets where name = 'alert_sender';
-  if k is null or dest is null then return null; end if;
+  select decrypted_secret into hook from vault.decrypted_secrets where name = 'discord_webhook';
+  if hook is null then return null; end if;
   select id, title, author, reports, hidden into c from challenges where id = new.challenge_id;
   select name into who from profiles where id = new.user_id;
+  msg := '**Challenge reported:** ' || coalesce(c.title, '?') || ' by ' || coalesce(c.author, '?') || E'
+' ||
+         '**Reason:** ' || new.reason || E'
+' ||
+         '**Details:** ' || coalesce(nullif(new.details, ''), '(none)') || E'
+' ||
+         '**Reported by:** ' || coalesce(who, '?') || E'
+' ||
+         '**Reports so far:** ' || coalesce(c.reports, 0) ||
+         case when c.hidden then ' (now hidden)' else '' end || E'
+' ||
+         'ID: `' || new.challenge_id || '` (Supabase > Table Editor > challenges)';
   perform net.http_post(
-    url := 'https://api.brevo.com/v3/smtp/email',
-    headers := jsonb_build_object('api-key', k, 'Content-Type', 'application/json', 'accept', 'application/json'),
-    body := jsonb_build_object(
-      'sender', jsonb_build_object('email', coalesce(sender, dest), 'name', 'Legacy Challenge Studio'),
-      'to', jsonb_build_array(jsonb_build_object('email', dest)),
-      'subject', 'Challenge reported: ' || coalesce(c.title, '?'),
-      'textContent',
-        'Challenge: ' || coalesce(c.title, '?') || ' by ' || coalesce(c.author, '?') || E'\n' ||
-        'ID: ' || new.challenge_id || E'\n' ||
-        'Reason: ' || new.reason || E'\n' ||
-        'Details: ' || coalesce(nullif(new.details, ''), '(none)') || E'\n' ||
-        'Reported by: ' || coalesce(who, '?') || E'\n' ||
-        'Reports so far: ' || coalesce(c.reports, 0) ||
-        case when c.hidden then E'\nIt is now hidden (5 reports).' else '' end || E'\n\n' ||
-        'To hide or delete it: Supabase > Table Editor > challenges (column hidden, or delete the row).'));
+    url := hook,
+    headers := jsonb_build_object('Content-Type', 'application/json'),
+    body := jsonb_build_object('username', 'Legacy Challenge Studio',
+                               'content', left(msg, 1900),
+                               'allowed_mentions', jsonb_build_object('parse', '[]'::jsonb)));
   return null;
 exception when others then
-  return null;  -- a failed email never blocks the report
+  return null;  -- a failed alert never blocks the report
 end $$;
 drop trigger if exists reports_zalert on public.reports;
 create trigger reports_zalert after insert on public.reports
