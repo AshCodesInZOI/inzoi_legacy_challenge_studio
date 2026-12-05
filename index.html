@@ -309,11 +309,11 @@ footer p{margin:0 0 8px}footer a{color:var(--pinkd)}
 </style>
 <footer class="band"><div class="wrap">
   <div class="fbrand"><a class="logo" href="#challenge"><img src="logo.svg" alt="" width="38" height="38"><span>inZOI <b>Legacy Challenge</b> Studio<small data-i="by_ash">by AshCodes</small></span></a><p data-i="f_made">Made by AshCodes for the inZOI community.</p></div>
-  <nav class="fcol" aria-label="Links"><strong data-i="f_links">Links</strong><a href="https://playinzoi.com/" target="_blank" rel="noopener" data-i="f_game">Official inZOI website</a><a href="https://github.com/AshCodesInZOI/inzoi_legacy_challenge_studio" target="_blank" rel="noopener" data-i="f_code">Source code on GitHub</a><a href="privacy.html" data-i="privacy">Privacy</a><a href="terms.html" data-i="terms">Terms</a></nav>
+  <nav class="fcol" aria-label="Links"><strong data-i="f_links">Links</strong><a href="https://playinzoi.com/" target="_blank" rel="noopener" data-i="f_game">Official inZOI website</a><a href="https://discord.gg/ZHGhrWQkhG" target="_blank" rel="noopener" data-i="f_discord">Join the Discord server</a><a href="https://github.com/AshCodesInZOI/inzoi_legacy_challenge_studio" target="_blank" rel="noopener" data-i="f_code">Source code on GitHub</a><a href="privacy.html" data-i="privacy">Privacy</a><a href="terms.html" data-i="terms">Terms</a></nav>
   <div class="flegal"><strong data-i="f1">Fan-made, unofficial website</strong><p data-i="f2"></p><p data-i="f3"></p></div>
 </div></footer>
 
-<script src="lang.js?v=1057c79d"></script>
+<script src="lang.js?v=9b5a21f8"></script>
 <script src="flags.js?v=4803fe80"></script>
 <script src="gamedata.js?v=d8078333"></script>
 <script src="mods.js?v=d62876e9"></script>
@@ -389,8 +389,8 @@ Object.assign(T.fr,{game_chars:'Jeu de base',game_lives:'Jeu de base',car_full:'
 const LANGS=[['en','English'],['fr','Français'],['de','Deutsch'],['es','Español'],['it','Italiano'],['pt','Português (Brasil)'],['ru','Русский'],['ja','日本語'],['ko','한국어'],['zh','简体中文']];
 const LOC={en:'en-US',fr:'fr-FR',de:'de-DE',es:'es-ES',it:'it-IT',pt:'pt-BR',ru:'ru-RU',ja:'ja-JP',ko:'ko-KR',zh:'zh-CN'};
 for(const[c]of LANGS)if(c!=='en'&&c!=='fr'&&window.LEGACY_T?.[c]?.ui)T[c]=window.LEGACY_T[c].ui;
-Object.assign(T.en,{by_ash:'by AshCodes',f_made:'Made by AshCodes for the inZOI community.',f_links:'Links',f_game:'Official inZOI website',f_code:'Source code on GitHub',mods_sel:'{n} mods turned on',f3:'inZOI and its content are trademarks and property of KRAFTON, Inc. Game terms use the names from the game (December 2026).'});
-Object.assign(T.fr,{by_ash:'par AshCodes',f_made:'Créé par AshCodes pour la communauté inZOI.',f_links:'Liens',f_game:'Site officiel d’inZOI',f_code:'Code source sur GitHub',mods_sel:'{n} mods activés',f3:'inZOI et ses contenus sont des marques et propriétés de KRAFTON, Inc. Les termes du jeu reprennent les noms du jeu (décembre 2026).'});
+Object.assign(T.en,{by_ash:'by AshCodes',f_made:'Made by AshCodes for the inZOI community.',f_links:'Links',f_game:'Official inZOI website',f_code:'Source code on GitHub',f_discord:'Join the Discord server',mods_sel:'{n} mods turned on',f3:'inZOI and its content are trademarks and property of KRAFTON, Inc. Game terms use the names from the game (December 2026).'});
+Object.assign(T.fr,{by_ash:'par AshCodes',f_made:'Créé par AshCodes pour la communauté inZOI.',f_links:'Liens',f_game:'Site officiel d’inZOI',f_code:'Code source sur GitHub',f_discord:'Rejoindre le serveur Discord',mods_sel:'{n} mods activés',f3:'inZOI et ses contenus sont des marques et propriétés de KRAFTON, Inc. Les termes du jeu reprennent les noms du jeu (décembre 2026).'});
 let lang='en';
 const t=(k,v)=>{let s=(T[lang][k]??T.en[k]??k);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

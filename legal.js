@@ -3,10 +3,10 @@
   const LANGS = [['en', 'English'], ['fr', 'Français'], ['de', 'Deutsch'], ['es', 'Español'], ['it', 'Italiano'], ['pt', 'Português (Brasil)'], ['ru', 'Русский'], ['ja', '日本語'], ['ko', '한국어'], ['zh', '简体中文']];
   const LOC = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', it: 'it-IT', pt: 'pt-BR', ru: 'ru-RU', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN' };
   const BASE = {
-    en: { by_ash: 'by AshCodes', f_made: 'Made by AshCodes for the inZOI community.', f_links: 'Links', f_game: 'Official inZOI website', f_code: 'Source code on GitHub', privacy: 'Privacy', terms: 'Terms', f1: 'Fan-made, unofficial website',
+    en: { by_ash: 'by AshCodes', f_made: 'Made by AshCodes for the inZOI community.', f_links: 'Links', f_game: 'Official inZOI website', f_code: 'Source code on GitHub', f_discord: 'Join the Discord server', privacy: 'Privacy', terms: 'Terms', f1: 'Fan-made, unofficial website',
       f2: 'inZOI Legacy Challenge Studio is a community fan project. It is not affiliated with, endorsed or sponsored by KRAFTON, Inc. or inZOI Studio.',
       f3: 'inZOI and its content are trademarks and property of KRAFTON, Inc. Game terms use the names from the game (December 2026).' },
-    fr: { by_ash: 'par AshCodes', f_made: 'Créé par AshCodes pour la communauté inZOI.', f_links: 'Liens', f_game: 'Site officiel d’inZOI', f_code: 'Code source sur GitHub', privacy: 'Confidentialité', terms: 'Conditions', f1: 'Site fanmade, non officiel',
+    fr: { by_ash: 'par AshCodes', f_made: 'Créé par AshCodes pour la communauté inZOI.', f_links: 'Liens', f_game: 'Site officiel d’inZOI', f_code: 'Code source sur GitHub', f_discord: 'Rejoindre le serveur Discord', privacy: 'Confidentialité', terms: 'Conditions', f1: 'Site fanmade, non officiel',
       f2: "inZOI Legacy Challenge Studio est un projet de fan pour la communauté. Il n'est ni affilié, ni approuvé, ni sponsorisé par KRAFTON, Inc. ou inZOI Studio.",
       f3: 'inZOI et ses contenus sont des marques et propriétés de KRAFTON, Inc. Les termes du jeu reprennent les noms du jeu (décembre 2026).' }
   };
@@ -23,7 +23,7 @@
     document.documentElement.lang = LOC[lang] || lang;
     document.querySelectorAll('section[data-lang]').forEach(s => s.hidden = s.dataset.lang !== lang);
     $('lh').innerHTML = `<div class="wrap">${logo()}<div class="navr"><a class="btn back" href="./">${BACK[lang] || BACK.en}</a><div class="langdd"><button type="button" class="langb" id="langBtn" aria-haspopup="listbox" aria-expanded="false" title="${(LANGS.find(x => x[0] === lang) || LANGS[0])[1]}">${FL[lang] || ''}<span>${lang.toUpperCase()}</span></button><ul class="langl" id="langList" role="listbox" hidden>${LANGS.filter(([c]) => has(c)).map(([c, n]) => `<li><button type="button" class="${c === lang ? 'on' : ''}" data-v="${c}" role="option" aria-selected="${c === lang}" lang="${LOC[c]}">${FL[c] || ''}<span>${n}</span></button></li>`).join('')}</ul></div></div></div>`;
-    $('lf').innerHTML = `<div class="wrap"><div class="fbrand">${logo()}<p>${t('f_made')}</p></div><nav class="fcol"><strong>${t('f_links')}</strong><a href="https://playinzoi.com/" target="_blank" rel="noopener">${t('f_game')}</a><a href="https://github.com/AshCodesInZOI/inzoi_legacy_challenge_studio" target="_blank" rel="noopener">${t('f_code')}</a><a href="privacy.html">${t('privacy')}</a><a href="terms.html">${t('terms')}</a></nav><div class="flegal"><strong>${t('f1')}</strong><p>${t('f2')}</p><p>${t('f3')}</p></div></div>`;
+    $('lf').innerHTML = `<div class="wrap"><div class="fbrand">${logo()}<p>${t('f_made')}</p></div><nav class="fcol"><strong>${t('f_links')}</strong><a href="https://playinzoi.com/" target="_blank" rel="noopener">${t('f_game')}</a><a href="https://discord.gg/ZHGhrWQkhG" target="_blank" rel="noopener">${t('f_discord')}</a><a href="https://github.com/AshCodesInZOI/inzoi_legacy_challenge_studio" target="_blank" rel="noopener">${t('f_code')}</a><a href="privacy.html">${t('privacy')}</a><a href="terms.html">${t('terms')}</a></nav><div class="flegal"><strong>${t('f1')}</strong><p>${t('f2')}</p><p>${t('f3')}</p></div></div>`;
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('#langBtn'), o = e.target.closest('#langList button');
