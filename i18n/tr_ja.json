@@ -376,7 +376,9 @@
   "mod_rm_ok": "それでも外す",
   "mod_rm_done": "{m} を外しました。内容は初期設定に戻りました。",
   "load_sample": "サンプルを読み込む",
-  "sample_loaded": "サンプルを読み込みました。元に戻すで自分のチャレンジに戻れます。"
+  "sample_loaded": "サンプルを読み込みました。元に戻すで自分のチャレンジに戻れます。",
+  "dl_page": "このページをダウンロード",
+  "img_saved": "画像を保存しました。"
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "グループ、評判、学校のドラマ、ミッション",

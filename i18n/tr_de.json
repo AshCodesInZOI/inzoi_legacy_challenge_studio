@@ -376,7 +376,9 @@
   "mod_rm_ok": "Trotzdem entfernen",
   "mod_rm_done": "{m} entfernt. Ihr Inhalt wurde auf die Standardwerte zurückgesetzt.",
   "load_sample": "Beispiel laden",
-  "sample_loaded": "Beispiel geladen. Mit Rückgängig bekommst du deine Challenge zurück."
+  "sample_loaded": "Beispiel geladen. Mit Rückgängig bekommst du deine Challenge zurück.",
+  "dl_page": "Diese Seite herunterladen",
+  "img_saved": "Bild gespeichert."
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Cliquen, Ruf, Schuldrama und Missionen",

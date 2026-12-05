@@ -376,7 +376,9 @@
   "mod_rm_ok": "Rimuovi comunque",
   "mod_rm_done": "{m} rimossa. Il suo contenuto è tornato ai valori predefiniti.",
   "load_sample": "Carica l'esempio",
-  "sample_loaded": "Esempio caricato. Premi Annulla per riavere la tua sfida."
+  "sample_loaded": "Esempio caricato. Premi Annulla per riavere la tua sfida.",
+  "dl_page": "Scarica questa pagina",
+  "img_saved": "Immagine salvata."
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Bande, reputazione, drammi scolastici e missioni",

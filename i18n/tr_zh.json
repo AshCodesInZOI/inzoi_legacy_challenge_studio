@@ -376,7 +376,9 @@
   "mod_rm_ok": "仍然移除",
   "mod_rm_done": "已移除 {m}。其内容已恢复为默认值。",
   "load_sample": "加载示例",
-  "sample_loaded": "已加载示例。点击撤销即可找回你的挑战。"
+  "sample_loaded": "已加载示例。点击撤销即可找回你的挑战。",
+  "dl_page": "下载此页",
+  "img_saved": "图片已保存。"
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "小团体、声望、校园风波和任务",

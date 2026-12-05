@@ -376,7 +376,9 @@
   "mod_rm_ok": "Quitar de todos modos",
   "mod_rm_done": "{m} quitado. Su contenido ha vuelto a los valores por defecto.",
   "load_sample": "Cargar el ejemplo",
-  "sample_loaded": "Ejemplo cargado. Pulsa Deshacer para recuperar tu reto."
+  "sample_loaded": "Ejemplo cargado. Pulsa Deshacer para recuperar tu reto.",
+  "dl_page": "Descargar esta página",
+  "img_saved": "Imagen guardada."
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Pandillas, reputación, dramas del instituto y misiones",

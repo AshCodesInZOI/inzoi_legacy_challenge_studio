@@ -375,5 +375,7 @@
  "f_game": "Official inZOI website",
  "f_code": "Source code on GitHub",
  "f_discord": "Join the Discord server",
- "mods_sel": "{n} mods turned on"
+ "mods_sel": "{n} mods turned on",
+ "dl_page": "Download this page",
+ "img_saved": "Image saved."
 }
