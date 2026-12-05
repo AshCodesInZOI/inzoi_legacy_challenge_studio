@@ -7,7 +7,7 @@
   const zwCareer = (en, n, first, last) => ({ en, ranks: lv(n || 5).map((x, i) => i === 0 && first ? first : i === (n || 5) - 1 && last ? last : x) });
   window.LEGACY_MODS = [
     {
-      id: 'hsl', name: 'High School Life', by: 'AshCodes', url: 'https://www.curseforge.com/projects/1754710',
+      id: 'hsl', name: 'High School Life', by: 'AshCodes', url: 'https://www.curseforge.com/inzoi/script-mod/highschoollife-8f44ffd1',
       desc: { en: 'Cliques, reputation, school drama and missions', fr: 'Bandes, réputation, drames au lycée et missions' },
       goals: {
         hsl_identity: { i: 'crown', f: '#ffc6e0', p: { identity: 'Popular' }, opts: { identity: [['Popular', 'Populaire'], ['Rebel', 'Rebelle'], ['Bully', 'Tyran'], ['Nerd', 'Intello']] },
@@ -18,7 +18,7 @@
       }
     },
     {
-      id: 'fl', name: 'Family Life', by: 'AshCodes', url: '',
+      id: 'fl', name: 'Family Life', by: 'AshCodes', url: 'https://www.curseforge.com/inzoi/script-mod/familylife-c4b92b8d',
       desc: { en: 'House rules, chores, allowance and parents’ expectations', fr: 'Règles, corvées, argent de poche et attentes des parents' },
       goals: {
         fl_expect: { i: 'trophy', f: '#ffcf9e', p: { domain: 'school' }, opts: { domain: [['school', 'School', 'École'], ['career', 'Career', 'Carrière'], ['dating', 'Dating', 'Amours'], ['marriage', 'Marriage', 'Mariage'], ['grandkids', 'Grandkids', 'Petits-enfants'], ['talent', 'Talent', 'Talent'], ['reputation', 'Reputation', 'Réputation'], ['conduct', 'Conduct', 'Conduite'], ['money', 'Money', 'Argent'], ['home', 'Home', 'Logement']] },
@@ -30,7 +30,7 @@
       }
     },
     {
-      id: 'ro', name: 'Relationships Overhaul', by: 'AshCodes', url: '',
+      id: 'ro', name: 'Relationships Overhaul', by: 'AshCodes', url: 'https://www.curseforge.com/inzoi/script-mod/relationshipsoverhaul',
       desc: { en: 'Love languages, relationship stages, jealousy and wishes', fr: 'Langages de l’amour, paliers de relation, jalousie et envies' },
       goals: {
         ro_tier: { i: 'heart', f: '#ffb3c7', p: { tier: 'Soulmates' }, opts: { tier: [['Getting Comfortable', 'À l’aise'], ['Steady', 'Solide'], ['Secure Together', 'Complices'], ['Soulmates', 'Âmes sœurs']] },
