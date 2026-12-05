@@ -232,7 +232,7 @@ details.mod code{font-size:12px;overflow-wrap:anywhere}
 .pvw .pv{grid-column:1;grid-row:1}
 .stkc{grid-column:2;grid-row:1;position:sticky;top:84px;padding:14px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain}
 .stkb{width:100%}
-@media(max-width:1180px){.stkc:has(#stkBody[hidden]):has(#stkCtl:empty){width:auto;padding:6px;border-radius:999px}.stkc:has(#stkBody[hidden]):has(#stkCtl:empty) .stkb{width:auto}}.stkc .tray{max-height:none}#stkBody{margin-top:12px}
+.stkc:has(#stkBody[hidden]):has(#stkCtl:empty){width:auto;padding:0;background:none;border:0;box-shadow:none;overflow:visible;border-radius:0}.stkc:has(#stkBody[hidden]):has(#stkCtl:empty) .stkb{width:58px;height:58px;min-height:0;border-radius:50%;padding:0;font-size:34px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--ink)}.stkc:has(#stkBody[hidden]):has(#stkCtl:empty) .msg:empty{display:none}.stkc .tray{max-height:none}#stkBody{margin-top:12px}
 @media(max-width:1180px){.pvw{grid-template-columns:minmax(0,1fr)}.stkc{grid-column:1;grid-row:auto;position:fixed;top:auto;right:16px;bottom:16px;width:min(300px,calc(100vw - 32px));max-height:70vh;z-index:40;box-shadow:0 6px 0 var(--ink)}}
 .tray{user-select:none;-webkit-user-select:none}.tk{cursor:grab}.tk img,.tk svg{-webkit-user-drag:none;pointer-events:none}
 .stk-ghost{position:fixed;z-index:60;width:64px;pointer-events:none;transform:translate(-50%,-50%) rotate(-6deg);opacity:.92;filter:drop-shadow(0 4px 6px #0004)}.stk-ghost img,.stk-ghost svg{width:100%;height:auto;display:block}
@@ -265,7 +265,7 @@ details.mod code{font-size:12px;overflow-wrap:anywhere}
   </div>
   <div class="pvw">
    <div class="card stkc" id="stkc">
-    <button class="btn p stkb" id="stkTog" data-a="stkTog" aria-expanded="false" aria-controls="stkBody">Add a sticker</button>
+    <button class="btn p stkb" id="stkTog" data-a="stkTog" aria-expanded="false" aria-controls="stkBody" aria-label="Add a sticker">+</button>
     <div id="stkBody" hidden>
     <p class="hint" data-i="stk_hint"></p><p class="hint" id="stkPage" style="font-weight:700;color:var(--pinkd);margin-top:4px"></p>
     <div class="tray" id="tray"></div>
@@ -612,7 +612,7 @@ function rPv(){const pv=$('pv'),[W,H]=PAPER[S.style.paper],L=pages(true);if(!L.s
 
 function pageName(pk){return pk==='cover'?t('cover'):pk==null?'':t('gen')+' '+(+pk+1)+(S.gens[+pk]?.name?' · '+S.gens[+pk].name:'')}
 let stkOpen=false;
-function rTray(){$('stkBody').hidden=!stkOpen;$('stkTog').textContent=t(stkOpen?'stk_close':'stk_add');$('stkTog').setAttribute('aria-expanded',stkOpen);$('tray').innerHTML=Object.keys(STK).map(k=>`<button class="tk" data-a="stkAdd" data-v="${k}" aria-label="${k}" title="${k}">${stkSvg(k)}</button>`).join('')+S.custom.map(c=>`<span class="tk cu"><button data-a="stkAdd" data-v="${esc(c.id)}" aria-label="${t('stk_mine')}"><img src="${esc(c.src)}" alt=""></button><button class="x" data-a="stkRm" data-v="${esc(c.id)}" aria-label="${t('del')}">×</button></span>`).join('');
+function rTray(){$('stkBody').hidden=!stkOpen;$('stkTog').textContent=stkOpen?t('stk_close'):'+';$('stkTog').setAttribute('aria-label',t(stkOpen?'stk_close':'stk_add'));$('stkTog').title=t(stkOpen?'stk_close':'stk_add');$('stkTog').setAttribute('aria-expanded',stkOpen);$('tray').innerHTML=Object.keys(STK).map(k=>`<button class="tk" data-a="stkAdd" data-v="${k}" aria-label="${k}" title="${k}">${stkSvg(k)}</button>`).join('')+S.custom.map(c=>`<span class="tk cu"><button data-a="stkAdd" data-v="${esc(c.id)}" aria-label="${t('stk_mine')}"><img src="${esc(c.src)}" alt=""></button><button class="x" data-a="stkRm" data-v="${esc(c.id)}" aria-label="${t('del')}">×</button></span>`).join('');
  $('stkPage').textContent=PS.page!=null?t('stk_page',{p:pageName(PS.page)}):'';const s=(getStk(PS.page)||[])[PS.sel];
  $('stkCtl').innerHTML=s?`<div class="ctl"><label class="l" for="stkW">${t('stk_size')}</label><input type="range" id="stkW" data-sc="w" min="30" max="320" value="${s.w}"><label class="l" for="stkR">${t('stk_rot')}</label><input type="range" id="stkR" data-sc="r" min="-90" max="90" value="${s.r}"><div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="stkDup">${t('stk_dup')}</button><button class="btn" data-a="stkFront">${t('stk_front')}</button><button class="btn" data-a="stkDel">${t('stk_del')}</button></div></div>`:''}
 function markSel(){const pv=$('pv');pv.querySelectorAll('.pw').forEach(w=>w.classList.toggle('cur',w.dataset.pk===PS.page));pv.querySelectorAll('.stk').forEach(x=>{const on=x.dataset.pk===PS.page&&+x.dataset.j===PS.sel;x.style.outline=on?'3px dashed #ec7aa3':'none';x.style.outlineOffset='4px'});rTray();handles()}
