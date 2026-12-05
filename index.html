@@ -48,15 +48,16 @@ input:focus,textarea:focus,select:focus{border-color:var(--pink);outline:0}
 .tabs{display:flex;gap:4px;background:var(--soft);border-radius:999px;padding:4px}
 .tabs a{text-decoration:none;color:var(--ink);font:600 15px Fredoka;padding:9px 16px;border-radius:999px;white-space:nowrap}
 .tabs a.on{background:var(--paper);box-shadow:0 2px 0 var(--line)}
-.lang{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.langsel{width:auto;min-height:40px;border-radius:999px;padding:6px 30px 6px 14px;font:700 13px Nunito;cursor:pointer}
+.logo small{display:block;font:700 11px/1.3 Nunito;color:var(--mute);letter-spacing:.02em}
 .lang button{border:0;background:none;padding:8px 12px;cursor:pointer;font:700 13px Nunito;min-height:40px}.lang button.on{background:var(--pink);color:#3a2433}
 .navb{display:flex;gap:8px}.navb .btn{min-height:40px;padding:0 14px;box-shadow:none;border-color:var(--line)}
 @media(max-width:700px){.tabs{order:3;width:100%;justify-content:space-between}.tabs a{flex:1;text-align:center;padding:9px 6px}}
 </style>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#challenge"><img src="logo.svg" alt="" width="38" height="38">inZOI <b>Legacy Challenge</b> Studio</a>
+  <a class="logo" href="#challenge"><img src="logo.svg" alt="" width="38" height="38"><span>inZOI <b>Legacy Challenge</b> Studio<small data-i="by_ash">by AshCodes</small></span></a>
   <nav class="tabs"><a href="#challenge" data-i="nav_ch">Challenge</a><a href="#generations" data-i="nav_gen">Generations</a><a href="#export" data-i="nav_exp">Export</a><a href="#community" data-i="nav_com">Community</a></nav>
-  <div class="lang" role="group" aria-label="Language"><button data-a="lang" data-v="en">EN</button><button data-a="lang" data-v="fr">FR</button></div>
+  <select class="langsel" id="langSel" aria-label="Language"></select>
   <div class="navb"><button class="btn" id="accb" data-a="acc" hidden>Sign in</button><button class="btn" id="undo" data-a="undo" data-i="undo" disabled>Undo</button><button class="btn" id="newb" data-a="new" data-i="new">New</button></div>
 </div></header>
 
@@ -72,6 +73,13 @@ label.l{display:block;font:600 15px Fredoka;margin-bottom:6px}
 .pill{min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--paper);padding:0 16px;cursor:pointer;font:600 15px Fredoka}
 .pill.on{background:var(--pink);border-color:var(--ink);color:#3a2433}
 .pill:disabled{opacity:.35;cursor:not-allowed}
+.mdd{border:2px solid var(--line);border-radius:18px;background:var(--paper)}.mdd[open]{border-color:var(--ink)}
+.mdd summary{cursor:pointer;padding:12px 16px;font:600 15px Fredoka;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.mdd summary::-webkit-details-marker{display:none}
+.mdd summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translateY(-3px)}.mdd[open] summary::after{transform:rotate(-135deg)}
+.mdd summary small{font:600 13px Nunito;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:right}
+.mdl{display:grid;gap:2px;padding:0 10px 12px;max-height:340px;overflow:auto}.mcat{font:600 13px Fredoka;color:var(--mute);margin:8px 6px 2px}
+.mrow{display:flex;gap:12px;align-items:flex-start;padding:8px;border-radius:12px;cursor:pointer}.mrow:hover{background:var(--soft)}.mrow.on{background:var(--soft)}
+.mrow input{width:20px;height:20px;min-height:0;margin:2px 0 0;padding:0;accent-color:var(--pinkd);flex:none}.mrow b{font:600 15px Fredoka}.mrow span{font-size:13px;color:var(--mute);display:block}
 .dlcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .dlc{display:flex;gap:12px;align-items:center;padding:12px;border:2px solid var(--line);border-radius:18px;cursor:pointer;background:var(--paper)}
 .dlc.on{border-color:var(--ink);background:var(--soft)}
@@ -101,7 +109,7 @@ label.l{display:block;font:600 15px Fredoka;margin-bottom:6px}
     <div class="box"><span class="tag" data-i="sum_l">Story</span><textarea id="summary" data-m="summary" rows="3" data-ph="sum_ph" style="border:0;padding:0;resize:vertical"></textarea></div>
     <div class="box"><span class="tag" data-i="dlc_h">Required packs</span><div class="dlcs" id="dlcs"></div>
       <div class="addrow"><input id="dlcNew" data-ph="dlc_ph" aria-label="DLC"><button class="btn" data-a="addDlc" data-i="add">Add</button></div></div>
-    <div class="box"><span class="tag" data-i="mods_in">Mods with built-in content</span><p class="hint" data-i="mods_in_p" style="margin:0 0 12px"></p><div class="dlcs" id="modsIn"></div></div>
+    <div class="box"><span class="tag" data-i="mods_in">Mods with built-in content</span><p class="hint" data-i="mods_in_p" style="margin:0 0 12px"></p><details class="mdd" id="modsDd"><summary id="modsSum"></summary><div class="mdl" id="modsIn"></div></details></div>
     <div class="box"><span class="tag" data-i="mods_h">Required mods</span><ul class="list" id="mods"></ul>
       <div class="addrow mods"><input id="modName" data-ph="mod_name_ph" aria-label="Mod"><input id="modUrl" type="url" inputmode="url" data-ph="mod_url_ph" aria-label="URL"><button class="btn" data-a="addMod" data-i="add">Add</button></div><p class="msg" id="modMsg" role="status" style="margin-top:6px"></p></div>
     <div class="box"><span class="tag" data-i="rules_h">House rules</span><ul class="list" id="rules"></ul>
@@ -279,16 +287,21 @@ details.mod code{font-size:12px;overflow-wrap:anywhere}
 
 <style>
 footer{background:var(--paper);border-top:2px solid var(--line);font-size:14px;color:var(--mute)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 40px}
-footer strong{display:block;font:600 18px Fredoka;color:var(--ink);margin-bottom:4px}
-footer p{margin:0 0 6px;max-width:74ch}footer a{color:var(--pinkd)}
-@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.6fr);gap:24px 40px;align-items:start}
+footer strong{display:block;font:600 16px Fredoka;color:var(--ink);margin-bottom:8px}
+footer p{margin:0 0 8px}footer a{color:var(--pinkd)}
+.fbrand .logo{margin:0 0 10px}.fbrand p{max-width:34ch}
+.fcol{display:flex;flex-direction:column;gap:6px}.fcol a{text-decoration:none;font-weight:700}.fcol a:hover{text-decoration:underline}
+.flegal{font-size:13px;line-height:1.5;border-left:2px dashed var(--line);padding-left:24px}
+@media(max-width:860px){footer .wrap{grid-template-columns:minmax(0,1fr)}.flegal{border-left:0;padding-left:0;border-top:2px dashed var(--line);padding-top:16px}}
 </style>
 <footer class="band"><div class="wrap">
-  <div><strong data-i="f1">Fan-made, unofficial website</strong><p data-i="f2"></p><p data-i="f3"></p></div>
-  <p><span data-i="f4">Official game:</span> <a href="https://playinzoi.com/">playinzoi.com</a><br><a href="privacy.html" data-i="privacy">Privacy</a> · <a href="terms.html" data-i="terms">Terms</a></p>
+  <div class="fbrand"><a class="logo" href="#challenge"><img src="logo.svg" alt="" width="38" height="38"><span>inZOI <b>Legacy Challenge</b> Studio<small data-i="by_ash">by AshCodes</small></span></a><p data-i="f_made">Made by AshCodes for the inZOI community.</p></div>
+  <nav class="fcol" aria-label="Links"><strong data-i="f_links">Links</strong><a href="https://playinzoi.com/" target="_blank" rel="noopener" data-i="f_game">Official inZOI website</a><a href="https://github.com/AshCodesInZOI/inzoi_legacy_challenge_studio" target="_blank" rel="noopener" data-i="f_code">Source code on GitHub</a><a href="privacy.html" data-i="privacy">Privacy</a><a href="terms.html" data-i="terms">Terms</a></nav>
+  <div class="flegal"><strong data-i="f1">Fan-made, unofficial website</strong><p data-i="f2"></p><p data-i="f3"></p></div>
 </div></footer>
 
+<script src="lang.js"></script>
 <script src="gamedata.js"></script>
 <script src="mods.js"></script>
 <script src="config.js"></script>
@@ -296,8 +309,9 @@ footer p{margin:0 0 6px;max-width:74ch}footer a{color:var(--pinkd)}
 {
 const GD=Object.assign({traits:[],chars:[],lives:[],ambitions:[],skills:[],careers:[],majors:[],schools:{},clubs:[],grades:['F','C','B','A','A+']},window.LEGACY_GAME||{});
 const MODS=(window.LEGACY_MODS||[]).filter(m=>m&&/^[a-z_]+$/.test(m.id));
-const NM={};const addNm=o=>{if(o&&o.en&&o.fr)NM[o.en]=o.fr};[GD.traits,GD.chars,GD.lives,GD.skills,GD.careers,GD.majors,GD.clubs].forEach(a=>a.forEach(addNm));GD.ambitions.forEach(a=>{addNm(a);a.items.forEach(addNm)});
-const dn=s=>lang==='fr'&&NM[s]?NM[s]:s;
+const NM={};const addNm=o=>{if(o&&o.en)NM[o.en]=o};[GD.traits,GD.chars,GD.lives,GD.skills,GD.careers,GD.majors,GD.clubs].forEach(a=>a.forEach(addNm));GD.ambitions.forEach(a=>{addNm(a);a.items.forEach(addNm)});
+const dn=s=>lang!=='en'&&NM[s]?.[lang]||s;
+const modDesc=m=>m.desc?.[lang]||tr(m.desc?.en||'');
 const TRAITS=GD.traits.map(x=>x.en);
 const ID2CH=Object.fromEntries(GD.chars.map(x=>[x.id,x.en]));
 const CHAR_AGE=Object.fromEntries(GD.chars.map(x=>[x.en,x.age]));
@@ -359,11 +373,17 @@ Object.assign(T.en,{acc_p:'Sign in with your Discord or Google account. We only 
 Object.assign(T.fr,{acc_p:'Connecte-toi avec ton compte Discord ou Google. On garde seulement un nom de créateur, que tu choisis juste après. Sans compte, tu peux toujours créer des challenges et télécharger les PDF.',acc_discord:'Se connecter avec Discord',acc_google:'Se connecter avec Google',acc_via:'Connecté·e avec {p}',acc_fail:'La connexion n’a pas marché. Réessaie.',acc_del:'Supprimer mon compte',acc_del_sure:'Tout supprimer définitivement ?',acc_del_p:'Ça supprime ton profil, tes challenges publiés, tes likes et tes signalements. Ton nom de créateur reste dans les crédits des challenges faits à partir des tiens.',acc_deleted:'Ton compte a été supprimé.',privacy:'Confidentialité',terms:'Conditions'});
 Object.assign(T.en,{game_chars:'Base game',game_lives:'Base game',car_full:'Full-time jobs',car_part:'Part-time jobs',car_teen:'Teen part-time jobs',edu:'Education',club:'School club',pick_career:'Choose a career',pick_edu:'Choose an education',other_career:'Another career',edu_high:'High school only',edu_none:'No university',edu_uni:'University: {m}',no_club:'No club',t_grade:'School grade',s_grade:'Get {grade} at school',t_graduate:'University degree',s_graduate:'Graduate from university in {major}',t_club:'School club',s_club:'Join the {club} club',p_grade:'Grade',p_major:'Major',p_club:'Club',p_identity:'Identity',p_domain:'Expectation',p_tier:'Stage',p_heist:'Heist',mods_in:'Mods with built-in content',mods_in_p:'Turn on the mods your challenge uses: their content appears in the pickers, and some add goals the mod can track in game.',mod_goals:'Tracked by {m}',needs_mod:'{c} needs the {m} mod.',age_teen:'teen+',age_baby:'baby',age_child:'child',age_adult:'adult',lvl:'Level {n}',rank_of:'{r} (level {n})'});
 Object.assign(T.fr,{game_chars:'Jeu de base',game_lives:'Jeu de base',car_full:'Emplois à temps plein',car_part:'Emplois à temps partiel',car_teen:'Petits boulots ados',edu:'Études',club:'Club scolaire',pick_career:'Choisis une carrière',pick_edu:'Choisis des études',other_career:'Autre carrière',edu_high:'Lycée seulement',edu_none:'Pas d’université',edu_uni:'Université : {m}',no_club:'Aucun club',t_grade:'Note à l’école',s_grade:'Avoir {grade} à l’école',t_graduate:'Diplôme universitaire',s_graduate:'Obtenir son diplôme universitaire en {major}',t_club:'Club scolaire',s_club:'Rejoindre le club {club}',p_grade:'Note',p_major:'Spécialité',p_club:'Club',p_identity:'Identité',p_domain:'Attente',p_tier:'Palier',p_heist:'Braquage',mods_in:'Mods avec contenu intégré',mods_in_p:'Active les mods utilisés par ton challenge : leur contenu apparaît dans les choix, et certains ajoutent des objectifs que le mod pourra suivre en jeu.',mod_goals:'Suivi par {m}',needs_mod:'{c} nécessite le mod {m}.',age_teen:'ado+',age_baby:'bébé',age_child:'enfant',age_adult:'adulte',lvl:'Niveau {n}',rank_of:'{r} (niveau {n})'});
+const LANGS=[['en','English'],['fr','Français'],['de','Deutsch'],['es','Español'],['it','Italiano'],['pt','Português (Brasil)'],['ru','Русский'],['ja','日本語'],['ko','한국어'],['zh','简体中文']];
+const LOC={en:'en-US',fr:'fr-FR',de:'de-DE',es:'es-ES',it:'it-IT',pt:'pt-BR',ru:'ru-RU',ja:'ja-JP',ko:'ko-KR',zh:'zh-CN'};
+for(const[c]of LANGS)if(c!=='en'&&c!=='fr'&&window.LEGACY_T?.[c]?.ui)T[c]=window.LEGACY_T[c].ui;
+Object.assign(T.en,{by_ash:'by AshCodes',f_made:'Made by AshCodes for the inZOI community.',f_links:'Links',f_game:'Official inZOI website',f_code:'Source code on GitHub',mods_sel:'{n} mods turned on',f3:'inZOI and its content are trademarks and property of KRAFTON, Inc. Game terms use the names from the game (December 2026).'});
+Object.assign(T.fr,{by_ash:'par AshCodes',f_made:'Créé par AshCodes pour la communauté inZOI.',f_links:'Liens',f_game:'Site officiel d’inZOI',f_code:'Code source sur GitHub',mods_sel:'{n} mods activés',f3:'inZOI et ses contenus sont des marques et propriétés de KRAFTON, Inc. Les termes du jeu reprennent les noms du jeu (décembre 2026).'});
 let lang='en';
 const t=(k,v)=>{let s=(T[lang][k]??T.en[k]??k);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const fmt=n=>Number(n||0).toLocaleString(lang==='fr'?'fr-FR':'en-US');
+const fmt=n=>Number(n||0).toLocaleString(LOC[lang]||'en-US');
+const tr=s=>window.LEGACY_T?.[lang]?.mods?.[s]||s;
 
 /* placeholder icons, original drawings */
 const SH={heart:'<path d="M24 41C10 32 5 24 5 17a9.5 9.5 0 0 1 19-3 9.5 9.5 0 0 1 19 3c0 7-5 15-19 24z"/>',star:'<path d="M24 5l5.6 11.7 12.9 1.6-9.5 8.9 2.5 12.8L24 33.8 12.5 40l2.5-12.8-9.5-8.9 12.9-1.6z"/>',sparkle:'<path d="M22 6c1.5 9 4 11.5 13 13-9 1.5-11.5 4-13 13-1.5-9-4-11.5-13-13 9-1.5 11.5-4 13-13z"/><path d="M37 29c.7 4 1.8 5.3 6 6-4.2.7-5.3 1.8-6 6-.7-4.2-1.8-5.3-6-6 4.2-.7 5.3-2 6-6z"/>',flower:'<circle cx="24" cy="13" r="7"/><circle cx="34.5" cy="20.5" r="7"/><circle cx="30.5" cy="33" r="7"/><circle cx="17.5" cy="33" r="7"/><circle cx="13.5" cy="20.5" r="7"/><circle cx="24" cy="24" r="6" fill="#fff3b0"/>',trophy:'<path d="M14 7h20v8c0 7-4.5 12-10 12s-10-5-10-12z"/><path d="M14 11H8c0 6 3 9 7 9M34 11h6c0 6-3 9-7 9" fill="none"/><path d="M20 27h8v6h-8zM14 33h20v7H14z"/>',case:'<rect x="6" y="15" width="36" height="25" rx="5"/><path d="M18 15v-4a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4" fill="none"/><path d="M6 25h36" fill="none"/>',pin:'<path d="M24 43S9 29 9 19a15 15 0 0 1 30 0c0 10-15 24-15 24z"/><circle cx="24" cy="19" r="5.5" fill="#fff"/>',crown:'<path d="M7 36l-2-21 11 9 8-13 8 13 11-9-2 21z"/><path d="M7 36h34v5H7z"/>',coin:'<path d="M12 16l-2-10 9 6M36 16l2-10-9 6"/><circle cx="24" cy="27" r="16"/><circle cx="24" cy="27" r="10.5" fill="none"/><path d="M19 31v-8l5 5 5-5v8" fill="none"/>',house:'<path d="M6 23L24 8l18 15"/><path d="M10 20v20h28V20"/><rect x="20" y="28" width="8" height="12" fill="#fff"/>',book:'<path d="M24 12c-5-4-12-4-18-3v29c6-1 13-1 18 3 5-4 12-4 18-3V9c-6-1-13-1-18 3z"/><path d="M24 12v29" fill="none"/>',ring:'<path fill-rule="evenodd" d="M24 17a13 13 0 1 0 0 26a13 13 0 1 0 0-26zm0 5a8 8 0 1 1 0 16a8 8 0 1 1 0-16z"/><path d="M17 10l7-5 7 5-7 9z"/>',people:'<circle cx="17" cy="16" r="6.5"/><circle cx="32" cy="18" r="5.5"/><path d="M5 40c0-8 5-13 12-13s12 5 12 13zM26 40c0-6 1-9 6-11 6 0 11 4 11 11z"/>',bottle:'<path d="M20 6h8v6h-8z"/><path d="M16 15c0-2 2-3 4-3h8c2 0 4 1 4 3v23a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z"/><path d="M16 24h16M16 31h16" fill="none"/>',note:'<path d="M8 8h32v24l-8 8H8z"/><path d="M32 40v-8h8" fill="none"/><path d="M14 17h20M14 24h14" fill="none"/>',dice:'<rect x="7" y="7" width="34" height="34" rx="8"/><circle cx="16" cy="16" r="3" fill="#4a3846"/><circle cx="24" cy="24" r="3" fill="#4a3846"/><circle cx="32" cy="32" r="3" fill="#4a3846"/>',island:'<path d="M4 38c6-5 34-5 40 0v4H4z"/><path d="M24 36V14" fill="none"/><path d="M24 15c-4-6-11-6-14-3 5 0 9 1 14 3zM24 15c4-6 11-6 14-3-5 0-9 1-14 3zM24 15c-2-5-1-9 2-11 0 4 0 7-2 11z"/>',mic:'<rect x="17" y="5" width="14" height="22" rx="7"/><path d="M11 21c0 8 6 12 13 12s13-4 13-12M24 33v8M17 42h14" fill="none"/>',game:'<path d="M10 16h28a6 6 0 0 1 6 6l1 11a5 5 0 0 1-9 3l-4-5H16l-4 5a5 5 0 0 1-9-3l1-11a6 6 0 0 1 6-6z"/><path d="M14 22v8M10 26h8" fill="none"/><circle cx="33" cy="24" r="2" fill="#4a3846"/><circle cx="37" cy="28" r="2" fill="#4a3846"/>'};
@@ -391,27 +411,27 @@ const load=()=>{try{const r=localStorage.getItem(KEY)||localStorage.getItem('zoi
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('zoiLegacy.lang',lang);return true}catch(e){return false}};
 const snap=()=>{undo.push(JSON.stringify(S));if(undo.length>40)undo.shift();$('undo').disabled=false};
 const traitL=g=>g.trait==='other'?(g.traitX||t('other')):g.trait==='random'?t('random'):dn(g.trait)||t('free');
-const optLabel=(type,k,v)=>{const o=GT[type]?.opts?.[k];const r=o&&o.find(z=>z[0]===v);return r?(lang==='fr'?r[r.length-1]:(r.length>2?r[1]:r[0])):null};
+const optLabel=(type,k,v)=>{const o=GT[type]?.opts?.[k];const r=o&&o.find(z=>z[0]===v);return r?(lang==='fr'?r[r.length-1]:tr(r.length>2?r[1]:r[0])):null};
 const pv=(type,k,v)=>optLabel(type,k,v)??(k==='amount'?fmt(v):k==='major'?majorName(v):(v===''||v==null?'…':dn(String(v))));
 const fill=(s,v)=>{for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
-const goalText=x=>{if(x.k==='c')return x.t;const g=GT[x.type],v=Object.fromEntries(Object.entries(x.p||{}).map(([k,y])=>[k,pv(x.type,k,y)]));return g?.t?fill(g.t[lang]||g.t.en,v):t('s_'+x.type,v)};
-const goalName=k=>GT[k]?.n?(GT[k].n[lang]||GT[k].n.en):t('t_'+k);
+const goalText=x=>{if(x.k==='c')return x.t;const g=GT[x.type],v=Object.fromEntries(Object.entries(x.p||{}).map(([k,y])=>[k,pv(x.type,k,y)]));return g?.t?fill(g.t[lang]||tr(g.t.en),v):t('s_'+x.type,v)};
+const goalName=k=>GT[k]?.n?(GT[k].n[lang]||tr(GT[k].n.en)):t('t_'+k);
 const goalIcon=x=>x.k==='c'?icon('note','#fff3b0'):icon(GT[x.type]?.i,GT[x.type]?.f);
 const safeUrl=u=>{try{const x=new URL(String(u||'').trim());return x.protocol==='https:'?x.href:''}catch(e){return''}};
 const srcOf=u=>{const h=(()=>{try{return new URL(u).hostname}catch(e){return''}})();return/curseforge\.com$/.test(h)?['cf','CurseForge']:/nexusmods\.com$/.test(h)?['nx','Nexus Mods']:u?['',t('link')]:null};
-const shortUrl=u=>{try{const x=new URL(u);const p=(x.hostname.replace(/^www\./,'')+x.pathname).replace(/\/$/,'');return p.length>48?p.slice(0,46)+'…':p}catch(e){return''}};
+const shortUrl=(u,n=48)=>{try{const x=new URL(u);const p=(x.hostname.replace(/^www\./,'')+x.pathname).replace(/\/$/,'');return p.length>n?p.slice(0,n-2)+'…':p}catch(e){return''}};
 const allMods=()=>[...onMods().map(m=>({name:m.name+' ('+m.by+')',url:m.url||''})),...S.mods];
 const need=()=>[t('base'),...DLCS.filter(d=>S.dlc[d.id]).map(d=>d.n),...S.dlcX];
 function warns(g){const w=[],c=CITIES.find(x=>x[0]===g.city);if(c&&c[1]&&!S.dlc[c[1]])w.push(t('needs',{c:g.city,d:DLCS.find(d=>d.id===c[1]).n}));const owner=(list,v)=>MODS.find(m=>(m[list]||[]).some(x=>(x.en||x)===v)||(list==='ambitions'&&Object.values(m.ambitions||{}).flat().includes(v)));const chk=(list,v)=>{const m=v&&owner(list,v);if(m&&!modOn(m.id))w.push(t('needs_mod',{c:v,m:m.name}))};g.chars.forEach(c=>chk('chars',c));chk('lives',g.life);g.amb.forEach(a=>chk('ambitions',a));chk('careers',g.career);g.goals.forEach(x=>{const m=x.k==='b'&&GT[x.type]?.mod;if(m&&!modOn(m))w.push(t('needs_mod',{c:goalName(x.type),m:MODS.find(z=>z.id===m)?.name||m}))});return[...new Set(w)]}
 
-function i18n(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.v===lang));$('author').placeholder=t('author_l')}
+function i18n(){document.documentElement.lang=LOC[lang]||lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));const ls=$('langSel');if(ls){if(!ls.options.length)ls.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');ls.value=lang}$('author').placeholder=t('author_l')}
 function rCh(){
  $('title').value=S.title;$('author').value=S.author;$('summary').value=S.summary;
  $('diff').innerHTML=DIFFS.map(d=>`<button class="pill ${S.diff===d?'on':''}" data-a="diff" data-v="${d}" aria-pressed="${S.diff===d}">${t(d)}</button>`).join('');
  $('dlcs').innerHTML=`<div class="dlc on">${icon('game','#ffb3c7')}<div><b>${t('base')}</b><span>${t('base_d')}</span></div></div>`+DLCS.map(d=>`<label class="dlc ${S.dlc[d.id]?'on':''}"><input type="checkbox" data-dlc="${d.id}" ${S.dlc[d.id]?'checked':''}>${icon(d.id==='ig'?'island':'mic',d.id==='ig'?'#a8dcf0':'#d5b8ff')}<div><b>${d.n}</b><span>${t(d.id+'_d')}</span></div></label>`).join('')+S.dlcX.map((d,i)=>`<div class="dlc on">${icon('star','#ffe58f')}<div style="flex:1"><b>${esc(d)}</b></div><button class="x" data-a="rmDlc" data-i="${i}" aria-label="${t('del')}">×</button></div>`).join('');
  $('rules').innerHTML=S.rules.length?S.rules.map((r,i)=>`<li><span>${esc(r)}</span><button class="x" data-a="rmRule" data-i="${i}" aria-label="${t('del')}">×</button></li>`).join(''):`<li><span class="hint">${t('no_rules')}</span></li>`;
  $('mods').innerHTML=S.mods.length?S.mods.map((m,i)=>{const sr=srcOf(m.url);return`<li><span>${esc(m.name)}</span>${sr?`<span class="src ${sr[0]}">${esc(sr[1])}</span><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${t('open')}</a>`:''}<button class="x" data-a="rmMod" data-i="${i}" aria-label="${t('del')}">×</button></li>`}).join(''):`<li><span class="hint">${t('no_mods')}</span></li>`;
- $('modsIn').innerHTML=MODS.map(m=>`<label class="dlc ${modOn(m.id)?'on':''}"><input type="checkbox" data-mod="${m.id}" ${modOn(m.id)?'checked':''}>${icon(m.by==='AshCodes'?'heart':'sparkle',m.by==='AshCodes'?'#ffb3c7':'#b9c4ff')}<div><b>${esc(m.name)}</b><span>${esc(m.by)} · ${esc(m.desc?.[lang]||m.desc?.en||'')}</span></div></label>`).join('');
+ const on=onMods();$('modsSum').innerHTML=`${esc(t('mods_sel',{n:on.length}))}<small>${esc(on.map(m=>m.name.replace(/^ZoiWorks /,'')).join(', '))}</small>`;$('modsIn').innerHTML=[...new Set(MODS.map(m=>m.by))].map(by=>`<div class="mcat">${esc(by)}</div>`+MODS.filter(m=>m.by===by).map(m=>`<label class="mrow ${modOn(m.id)?'on':''}"><input type="checkbox" data-mod="${m.id}" ${modOn(m.id)?'checked':''}><div><b>${esc(m.name)}</b><span>${esc(modDesc(m))}</span></div></label>`).join('')).join('');
  $('samp').hidden=!S.sample;$('based').hidden=!S.basedOn;$('based').textContent=S.basedOn?t('based_on',{n:credText(S.basedOn.by)}):'';
 }
 function rLine(){$('line').innerHTML=S.gens.map((g,i)=>`<button class="node ${i===cur?'on':''}" data-a="go" data-g="${i}" style="--c:${g.color}"><span class="badge">${i+1}</span><b>${esc(g.name||t('gen')+' '+(i+1))}</b></button>`).join('')+(S.gens.length<20?`<button class="node add" data-a="plus"><span class="badge">+</span><b>${t('add_gen')}</b></button>`:'')}
@@ -501,7 +521,7 @@ function pages(prev){PV=!!prev;const st=S.style,base=THEMES[st.theme],night=!!ba
   const sh=(x,mt=12)=>`<div style="font:700 13px ${tagf};color:${th.acc};margin:${mt}px 0 6px">${esc(x)}</div>`;
   const infoIn=()=>`${sh(t('packs_l'),0)}${wrap(need().map(d=>`<span style="background:${th.soft};border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px">${esc(d)}</span>`).join(''))}${allMods().length?`${sh(t('mods_h'))}<div style="font-size:14px">${modsIn()}</div>`:''}${S.rules.length?`${sh(t('rules_h'))}<ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.45">${S.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}`;
   const dif=g=>{const lv=g.diff||S.diff,n=DIFFS.indexOf(lv)+1,h=on=>`<svg viewBox="0 0 48 48" style="width:16px;height:16px;display:block"><path d="M24 41C10 32 5 24 5 17a9.5 9.5 0 0 1 19-3 9.5 9.5 0 0 1 19 3c0 7-5 15-19 24z" fill="${on?th.acc:th.card}" stroke="${th.ink}" stroke-width="4" stroke-linejoin="round"/></svg>`;return`<span style="display:inline-flex;align-items:center;gap:6px;background:${th.card};border:3px solid ${th.ink};border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px;white-space:nowrap;color:${th.ink}">${esc(t('diff_l'))} : ${esc(t(lv))}<span style="display:inline-flex;gap:2px">${[1,2,3,4].map(i=>h(i<=n)).join('')}</span></span>`};
-  const modsIn=()=>allMods().map(m=>{const sr=srcOf(m.url);return`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 0;border-bottom:2px dotted ${th.soft}"><b>${esc(m.name)}</b>${sr?`<span style="font-size:11px;font-weight:700;border-radius:999px;padding:1px 9px;background:${th.soft}">${esc(sr[1])}</span><span data-href="${esc(m.url)}" style="font-size:13px;text-decoration:underline;color:${th.acc}">${esc(shortUrl(m.url))}</span>`:''}</div>`}).join('');
+  const modsIn=()=>allMods().map(m=>{const sr=srcOf(m.url);return`<div style="padding:6px 0;border-bottom:2px dotted ${th.soft}"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><b>${esc(m.name)}</b>${sr?`<span style="font-size:11px;font-weight:700;border-radius:999px;padding:1px 9px;background:${th.soft}">${esc(sr[1])}</span>`:''}</div>${sr?`<div style="margin-top:2px"><span data-href="${esc(m.url)}" style="font-size:13px;text-decoration:underline;color:${th.acc};overflow-wrap:anywhere">${esc(shortUrl(m.url,80))}</span></div>`:''}</div>`}).join('');
   const info=o=>bx(t('info_tag'),infoIn(),o);
   const notes=o=>st.notes?bx(t('notes'),'',{...o,cls:'notes',bg:`${th.card} url(${ruled(th)}) repeat`,x:'flex:1;min-height:0;background-position:0 30px'}):'';
   const colm=(items,tail='')=>`<div style="display:flex;flex-direction:column">${items.filter(Boolean).map(x=>bx(x[0],x[1],x[2]||{})).join('')}${tail}</div>`;
@@ -688,6 +708,7 @@ const hard=()=>{S.sample=false;all()};
 const soft=()=>{save();if(view==='generations')rLine()};
 document.addEventListener('focusin',e=>{if(e.target.matches('[data-m],[data-f],[data-sc]'))snap()});
 document.addEventListener('input',e=>{const x=e.target;
+ if(x.id==='langSel'){act('lang',{dataset:{v:x.value}});return}
  if(x.id==='cq'){COM.q=x.value;clearTimeout(COM.qt);COM.qt=setTimeout(()=>loadCom(true),350);return}
  if(x.dataset.m){S[x.dataset.m]=x.value;S.sample=false;soft()}
  else if(x.dataset.f){S.gens[cur][x.dataset.f]=x.value;S.sample=false;soft()}
@@ -702,7 +723,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&DLG.open){closeDlg(
 document.addEventListener('click',e=>{if(Date.now()-noClick<400){noClick=0;return}if(e.target===$('ov')){closePk();return}if(e.target===$('dlg')){closeDlg();return}const b=e.target.closest('[data-a]');if(b){e.preventDefault();act(b.dataset.a,b)}});
 window.addEventListener('hashchange',route);
 function act(a,b){const v=b.dataset?.v,g=S.gens[cur];
- if(a==='lang'){lang=v;all();if(PK)rPk();return}
+ if(a==='lang'){if(!T[v])return;lang=v;all();if(PK)rPk();if(DLG.open)rDlg();return}
  if(a==='undo'){if(!undo.length)return;S=JSON.parse(undo.pop());$('undo').disabled=!undo.length;all();return}
  if(a==='go'){cur=+b.dataset.g;rLine();rEd();return}
  if(a==='pick'){openPk(b.dataset.k);return}
@@ -762,7 +783,7 @@ function act(a,b){const v=b.dataset?.v,g=S.gens[cur];
   if(a==='gaddB'){g.goals.push({k:'b',type:PK.type,p:{...PK.p}});S.sample=false;save();closePk();return}
   if(a==='gaddC'){const x=($('gtxt').value||'').trim();if(!x)return;g.goals.push({k:'c',t:x});S.sample=false;save();closePk();return}}
  hard()}
-const start=d=>{try{lang=d?.lang||localStorage.getItem('zoiLegacy.lang')||(navigator.language||'en').slice(0,2)}catch(e){lang='en'}if(!T[lang])lang='en';const sv=d?.S||load();S=fix(sv||sample(lang==='fr'));if(!sv)S.sample=true;route();all();bootAcc()};
+const start=d=>{try{lang=d?.lang||localStorage.getItem('zoiLegacy.lang')||(navigator.language||'en').slice(0,2).toLowerCase()}catch(e){lang='en'}if(!T[lang])lang='en';const sv=d?.S||load();S=fix(sv||sample(lang==='fr'));if(!sv)S.sample=true;route();all();bootAcc()};
 fetch('icons/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&typeof m==='object'){for(const k in m)if(typeof m[k]==='string'&&/^icons\/[\w\-./ ]+\.(png|webp|svg|jpg)$/i.test(m[k]))GAME_ICONS[k]=m[k];if(S)all()}}).catch(()=>{});
 window.claude?.hot?.snapshot?.(()=>({S,lang}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
