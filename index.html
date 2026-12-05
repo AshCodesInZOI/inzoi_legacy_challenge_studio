@@ -56,7 +56,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--pink);outline:0}
 .langb{display:flex;align-items:center;gap:7px;min-height:40px;border:2px solid var(--line);border-radius:999px;background:var(--paper);padding:0 12px;cursor:pointer;font:700 13px Nunito}
 .langb::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:2px}
 .flag{width:22px;height:15px;flex:none;display:block}
-.langl{position:absolute;right:0;top:calc(100% + 6px);z-index:40;list-style:none;margin:0;padding:6px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--line);min-width:200px;max-height:70vh;overflow:auto}
+.langl{position:absolute;right:0;top:calc(100% + 6px);z-index:40;list-style:none;margin:0;padding:6px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--line);min-width:200px;max-height:70vh;overflow:auto}@media(max-width:700px){.langl{left:0;right:auto;max-width:calc(100vw - 24px)}}
 .langl button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 10px;border-radius:10px;cursor:pointer;font:600 15px Nunito;text-align:left;min-height:40px}
 .langl button:hover,.langl button.on{background:var(--soft)}
 #accb{max-width:180px;overflow:hidden;text-overflow:ellipsis}
