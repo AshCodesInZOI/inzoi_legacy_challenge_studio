@@ -731,7 +731,9 @@ async function bootAcc(){if(!online())return;const q=new URLSearchParams(locatio
  if(ret){sessionStorage.removeItem('zoiLegacy.back');history.replaceState(null,'',location.pathname+(back||location.hash));route();if(q.has('error')&&!me){openAcc('');DLG.msg=t('acc_fail');rDlg()}}
  rPub();if(view==='community')loadCom(true);if(me&&!myName)openAcc('')}
 async function accName(){const n=($('accName')?.value||'').trim().replace(/\s+/g,' ');if(n.length<2||n.length>30){DLG.msg=t('acc_name_bad');rDlg();return}DLG.busy=true;DLG.msg='';rDlg();
- try{const c=await client(),r=await c.from('profiles').upsert({id:me,name:n});if(r.error)throw r.error;myName=n;rAccB();DLG.step='me';afterSignIn()}catch(err){DLG.msg=err?.code==='23505'?t('acc_taken'):t('acc_err')}finally{DLG.busy=false;rDlg()}}
+ try{const c=await client(),ex=await c.from('profiles').select('id').eq('id',me).maybeSingle();if(ex.error)throw ex.error;
+  /* insert the first time, then update the name only: an upsert also writes the id on conflict, and the schema lets users change their name only (permission denied) */
+  const r=ex.data?await c.from('profiles').update({name:n}).eq('id',me):await c.from('profiles').insert({id:me,name:n});if(r.error)throw r.error;myName=n;rAccB();DLG.step='me';afterSignIn()}catch(err){console.warn('creator name:',err);DLG.msg=err?.code==='23505'?t('acc_taken'):t('acc_err')}finally{DLG.busy=false;rDlg()}}
 function afterSignIn(){DLG.msg=t('acc_ok');rPub();COM.list=null;if(view==='community')loadCom(true);if(DLG.why)setTimeout(()=>{if(DLG.step==='me')closeDlg()},900)}
 async function accDel(){if(!DLG.delArm){DLG.delArm=1;rDlg();setTimeout(()=>{if(DLG.delArm){DLG.delArm=0;rDlg()}},5000);return}DLG.delArm=0;DLG.busy=true;DLG.msg='';rDlg();
  try{const c=await client(),r=await c.rpc('delete_my_account');if(r.error)throw r.error;try{await c.auth.signOut()}catch(e){}if(S.pub){delete S.pub;save()}me=null;myName='';myEmail='';myVia='';COM.liked.clear();rAccB();closeDlg();rPub();COM.list=null;if(view==='community'){loadCom(true);cmsg(t('acc_deleted'))}else msg(t('acc_deleted'))}catch(e){DLG.msg=t('com_fail')}finally{DLG.busy=false;rDlg()}}
