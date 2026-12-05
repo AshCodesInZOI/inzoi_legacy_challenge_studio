@@ -262,3 +262,19 @@ create policy "unlike"   on public.likes for delete to authenticated using (user
 drop policy if exists "report" on public.reports;
 create policy "report" on public.reports for insert to authenticated
   with check (user_id = auth.uid() and public.is_member());
+
+-- Delete my account: profile, published challenges, likes, reports and the login itself.
+-- The creator name stays in the credits (lineage) of challenges other people built on.
+create or replace function public.delete_my_account() returns void
+language plpgsql security definer set search_path = public, auth as $$
+declare u uuid := auth.uid();
+begin
+  if u is null then raise exception 'not signed in'; end if;
+  delete from public.likes      where user_id = u;
+  delete from public.reports    where user_id = u;
+  delete from public.challenges where owner = u;
+  delete from public.profiles   where id = u;
+  delete from auth.users        where id = u;
+end $$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
