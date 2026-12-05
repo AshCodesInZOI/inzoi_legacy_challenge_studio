@@ -366,7 +366,15 @@
   "o_rand_trait": "Traço de legado aleatório",
   "o_rand_char": "Característica aleatória",
   "o_last": "Esta é a última geração: o resultado dela só encerra a história.",
-  "o_all": "Usar estas configurações em todas as gerações"
+  "o_all": "Usar estas configurações em todas as gerações",
+  "mod_rm_h": "Remover {m}?",
+  "mod_rm_p": "Seu desafio usa este mod nestes lugares. Se você remover, cada um volta ao padrão:",
+  "mod_rm_slot": "uma terceira característica",
+  "mod_rm_free": "Volta para «À escolha»",
+  "mod_rm_del": "Removido",
+  "mod_rm_keep": "Manter o mod",
+  "mod_rm_ok": "Remover mesmo assim",
+  "mod_rm_done": "{m} removido. O conteúdo dele voltou ao padrão."
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Panelinhas, reputação, drama escolar e missões",

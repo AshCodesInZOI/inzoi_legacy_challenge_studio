@@ -366,7 +366,15 @@
   "o_rand_trait": "Tratto ereditario a caso",
   "o_rand_char": "Caratteristica a caso",
   "o_last": "È l’ultima generazione: il suo risultato chiude solo la storia.",
-  "o_all": "Usa queste impostazioni per tutte le generazioni"
+  "o_all": "Usa queste impostazioni per tutte le generazioni",
+  "mod_rm_h": "Rimuovere {m}?",
+  "mod_rm_p": "La tua sfida usa questa mod in questi punti. Se la rimuovi, ognuno torna al suo valore predefinito:",
+  "mod_rm_slot": "una terza caratteristica",
+  "mod_rm_free": "Torna a «A scelta»",
+  "mod_rm_del": "Rimosso",
+  "mod_rm_keep": "Tieni la mod",
+  "mod_rm_ok": "Rimuovi comunque",
+  "mod_rm_done": "{m} rimossa. Il suo contenuto è tornato ai valori predefiniti."
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Bande, reputazione, drammi scolastici e missioni",

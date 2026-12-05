@@ -366,7 +366,15 @@
   "o_rand_trait": "Zufälliger Familienzug",
   "o_rand_char": "Zufälliges Merkmal",
   "o_last": "Das ist die letzte Generation: Ihr Ergebnis beendet nur die Geschichte.",
-  "o_all": "Diese Einstellungen für alle Generationen verwenden"
+  "o_all": "Diese Einstellungen für alle Generationen verwenden",
+  "mod_rm_h": "{m} entfernen?",
+  "mod_rm_p": "Deine Challenge nutzt diese Mod an diesen Stellen. Wenn du sie entfernst, wird jede Stelle auf ihren Standard zurückgesetzt:",
+  "mod_rm_slot": "ein drittes Merkmal",
+  "mod_rm_free": "Zurück zu freier Wahl",
+  "mod_rm_del": "Entfernt",
+  "mod_rm_keep": "Mod behalten",
+  "mod_rm_ok": "Trotzdem entfernen",
+  "mod_rm_done": "{m} entfernt. Ihr Inhalt wurde auf die Standardwerte zurückgesetzt."
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Cliquen, Ruf, Schuldrama und Missionen",

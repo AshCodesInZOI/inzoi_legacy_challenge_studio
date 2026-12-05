@@ -366,7 +366,15 @@
   "o_rand_trait": "ランダムな継承特性",
   "o_rand_char": "ランダムな特性",
   "o_last": "最後の世代です。結果は物語を締めくくるだけです。",
-  "o_all": "この設定をすべての世代に使う"
+  "o_all": "この設定をすべての世代に使う",
+  "mod_rm_h": "{m} を外しますか？",
+  "mod_rm_p": "チャレンジのこれらの場所でこのMODが使われています。外すと、それぞれ初期設定に戻ります：",
+  "mod_rm_slot": "3つ目の特性",
+  "mod_rm_free": "「自由」に戻る",
+  "mod_rm_del": "削除",
+  "mod_rm_keep": "MODを残す",
+  "mod_rm_ok": "それでも外す",
+  "mod_rm_done": "{m} を外しました。内容は初期設定に戻りました。"
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "グループ、評判、学校のドラマ、ミッション",

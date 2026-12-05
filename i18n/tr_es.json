@@ -366,7 +366,15 @@
   "o_rand_trait": "Rasgo de legado al azar",
   "o_rand_char": "Característica al azar",
   "o_last": "Es la última generación: su resultado solo cierra la historia.",
-  "o_all": "Usar estos ajustes en todas las generaciones"
+  "o_all": "Usar estos ajustes en todas las generaciones",
+  "mod_rm_h": "¿Quitar {m}?",
+  "mod_rm_p": "Tu reto usa este mod en estos sitios. Si lo quitas, cada uno vuelve a su valor por defecto:",
+  "mod_rm_slot": "una tercera característica",
+  "mod_rm_free": "Vuelve a «A elegir»",
+  "mod_rm_del": "Quitado",
+  "mod_rm_keep": "Conservar el mod",
+  "mod_rm_ok": "Quitar de todos modos",
+  "mod_rm_done": "{m} quitado. Su contenido ha vuelto a los valores por defecto."
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Pandillas, reputación, dramas del instituto y misiones",

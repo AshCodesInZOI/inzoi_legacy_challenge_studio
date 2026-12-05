@@ -366,7 +366,15 @@
   "o_rand_trait": "随机传承特质",
   "o_rand_char": "随机特性",
   "o_last": "这是最后一代：其结果只为故事画上句号。",
-  "o_all": "将这些设置用于所有世代"
+  "o_all": "将这些设置用于所有世代",
+  "mod_rm_h": "移除 {m}？",
+  "mod_rm_p": "你的挑战在以下位置使用了这个模组。移除后，每一处都会恢复默认：",
+  "mod_rm_slot": "第三个特性",
+  "mod_rm_free": "恢复为“自由选择”",
+  "mod_rm_del": "已移除",
+  "mod_rm_keep": "保留模组",
+  "mod_rm_ok": "仍然移除",
+  "mod_rm_done": "已移除 {m}。其内容已恢复为默认值。"
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "小团体、声望、校园风波和任务",
