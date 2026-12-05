@@ -580,13 +580,32 @@ function pages(prev){PV=!!prev;const st=S.style,base=THEMES[st.theme],night=!!ba
   const colm=(items,tail='')=>`<div style="display:flex;flex-direction:column">${items.filter(Boolean).map(x=>bx(x[0],x[1],x[2]||{})).join('')}${tail}</div>`;
   return{ttl,bx,it,wrap,parts,goals,page,pill,foot,badge,infoIn,info,colm,notes,dif,modsIn}};
  const ct=S.title||t('untitled');
- if(st.cover){const k=K(base),th=base;out.push(k.page(`<div style="margin-top:30px">${k.ttl(ct,62)}<div style="font-weight:700;margin-top:10px;font-size:17px;text-align:${al}">${S.author?esc(t('by')+' '+S.author)+' · ':''}${esc(t(S.diff))} · ${n} ${esc(t('gens_w'))}</div>${S.basedOn?`<div style="font-size:14px;font-weight:700;margin-top:6px;text-align:${al}">${esc(t('based_on',{n:credText(S.basedOn.by)}))}</div>`:''}</div>
-  ${S.summary?k.bx(t('sum_l'),`<div style="font-size:17px">${esc(S.summary)}</div>`):''}
-  ${k.bx(t('requires'),k.wrap(need().map(d=>`<span style="background:${th.soft};border-radius:999px;padding:4px 14px;font-weight:700">${esc(d)}</span>`).join('')))}
-  ${allMods().length?k.bx(t('mods_h'),`<div>${k.modsIn()}</div>`):''}
-  ${S.rules.length?k.bx(t('rules_h'),`<ul style="margin:0;padding-left:22px">${S.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`):''}
-  ${n?k.bx(t('nav_gen'),`<div style="display:flex;flex-wrap:wrap;gap:14px 6px;justify-content:center">${S.gens.map((g,i)=>`<div style="width:104px;text-align:center">${k.badge(i+1,g.color,58).replace('flex:none;','flex:none;margin:0 auto;')}<div style="font-size:13px;font-weight:700;margin-top:4px;line-height:1.2">${esc(g.name||t('gen')+' '+(i+1))}</div></div>`).join('')}</div>`):''}
-  ${k.foot(ct)}`))}
+ if(st.cover){const k=K(base),th=base,tpl=st.tpl,jc=al==='center'?'center':al==='right'?'flex-end':'flex-start';
+  // the cover follows the page layout chosen for the generations (classic, banner, scrap, minimal)
+  const metaRaw=`${S.author?t('by')+' '+S.author+' · ':''}${t(S.diff)} · ${n} ${t('gens_w')}`,meta=esc(metaRaw);
+  const cred=S.basedOn?esc(t('based_on',{n:credText(S.basedOn.by)})):'';
+  const needs=k.wrap(need().map(d=>`<span style="background:${th.soft};border-radius:999px;padding:4px 14px;font-weight:700">${esc(d)}</span>`).join(''));
+  const rulesL=S.rules.length?`<ul style="margin:0;padding-left:22px">${S.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:'';
+  const gensH=(z,w)=>`<div style="display:flex;flex-wrap:wrap;gap:14px 6px;justify-content:${tpl==='minimal'?jc:'center'}">${S.gens.map((g,i)=>`<div style="width:${w}px;text-align:center">${k.badge(i+1,g.color,z).replace('flex:none;','flex:none;margin:0 auto;')}<div style="font-size:13px;font-weight:700;margin-top:4px;line-height:1.2">${esc(g.name||t('gen')+' '+(i+1))}</div></div>`).join('')}</div>`;
+  let body,plain=0,x='';
+  if(tpl==='banner'){
+   body=`<div style="margin:-46px -50px 0;padding:46px 50px 34px;background:${th.acc};border-bottom:4px solid ${th.ink}"><div style="margin-top:10px">${k.ttl(ct,62,th.card,th.ink,th.ink)}</div><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:${jc};margin-top:16px">${k.pill(metaRaw)}</div>${cred?`<div style="font-size:14px;font-weight:700;margin-top:8px;text-align:${al};color:${th.card}">${cred}</div>`:''}</div>
+   <div style="display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;margin-top:6px;align-items:start"><div>${S.summary?k.bx(t('sum_l'),`<div style="font-size:17px">${esc(S.summary)}</div>`):''}${rulesL?k.bx(t('rules_h'),rulesL):''}</div><div>${k.bx(t('requires'),needs)}${allMods().length?k.bx(t('mods_h'),`<div>${k.modsIn()}</div>`):''}</div></div>
+   ${n?k.bx(t('nav_gen'),gensH(58,104)):''}${k.foot(ct)}`}
+  else if(tpl==='scrap'){
+   body=`<div style="margin-top:24px;transform:rotate(-1.5deg)">${k.ttl(ct,62)}</div><div style="font-weight:700;margin-top:12px;font-size:17px;text-align:${al}">${meta}</div>${cred?`<div style="font-size:14px;font-weight:700;margin-top:6px;text-align:${al}">${cred}</div>`:''}
+   ${S.summary?k.bx(t('sum_l'),`<div style="font-size:17px">${esc(S.summary)}</div>`,{rot:-.8,tape:1,mt:34}):''}
+   <div style="display:grid;grid-template-columns:repeat(${allMods().length?2:1},minmax(0,1fr));gap:18px">${k.bx(t('requires'),needs,{rot:1.2,mt:34})}${allMods().length?k.bx(t('mods_h'),`<div>${k.modsIn()}</div>`,{rot:-1,mt:34,tape:1}):''}</div>
+   ${rulesL?k.bx(t('rules_h'),rulesL,{bg:'#fff3b0',rot:.8,mt:34}):''}${n?k.bx(t('nav_gen'),gensH(62,108),{rot:-.6,mt:34,tape:1}):''}${k.foot(ct)}`}
+  else if(tpl==='minimal'){plain=1;x=`border-left:16px solid ${th.acc}`;
+   const col=(h,y)=>`<div style="margin-top:28px"><div style="font:700 16px ${tagf};color:${th.acc};border-bottom:2px solid ${th.soft};padding-bottom:4px;margin-bottom:8px">${esc(h)}</div>${y}</div>`;
+   body=`<div style="margin-top:46px">${k.ttl(ct,52,th.ink,th.card,th.card)}</div><div style="text-align:${al};margin-top:10px"><span style="display:inline-block;width:90px;height:4px;border-radius:2px;background:${th.acc}"></span></div><div style="text-align:${al};font-weight:700;margin-top:8px;color:${th.acc}">${meta}</div>${cred?`<div style="font-size:14px;margin-top:4px;text-align:${al}">${cred}</div>`:''}
+   ${S.summary?`<p style="font-size:17px;margin:26px 0 0">${esc(S.summary)}</p>`:''}
+   ${col(t('requires'),needs.replace('justify-content:center','justify-content:'+jc))}${allMods().length?col(t('mods_h'),`<div>${k.modsIn()}</div>`):''}${rulesL?col(t('rules_h'),rulesL):''}${n?col(t('nav_gen'),gensH(44,96)):''}${k.foot(ct)}`}
+  else{
+   body=`<div style="margin-top:30px">${k.ttl(ct,62)}<div style="font-weight:700;margin-top:10px;font-size:17px;text-align:${al}">${meta}</div>${cred?`<div style="font-size:14px;font-weight:700;margin-top:6px;text-align:${al}">${cred}</div>`:''}</div>
+   ${S.summary?k.bx(t('sum_l'),`<div style="font-size:17px">${esc(S.summary)}</div>`):''}${k.bx(t('requires'),needs)}${allMods().length?k.bx(t('mods_h'),`<div>${k.modsIn()}</div>`):''}${rulesL?k.bx(t('rules_h'),rulesL):''}${n?k.bx(t('nav_gen'),gensH(58,104)):''}${k.foot(ct)}`}
+  out.push(k.page(body,plain,x))}
  S.gens.forEach((g,i)=>{const th=st.genColor?genTh(base,g.color,night):base,k=K(th),nm=g.name||t('gen')+' '+(i+1),go=t('gen_of',{i:i+1,n}),tpl=st.tpl;
   const story=o=>g.desc?k.bx(t('story'),`<div>${esc(g.desc)}</div>`,o):'';
   const inf=o=>st.cover?'':k.info(o);
