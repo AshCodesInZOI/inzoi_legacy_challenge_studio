@@ -378,7 +378,10 @@
   "load_sample": "Cargar el ejemplo",
   "sample_loaded": "Ejemplo cargado. Pulsa Deshacer para recuperar tu reto.",
   "dl_page": "Descargar esta página",
-  "img_saved": "Imagen guardada."
+  "img_saved": "Imagen guardada.",
+  "dlc_rm_p": "Tu reto usa este pack en estos lugares. Si lo quitas, cada uno vuelve a su valor por defecto:",
+  "dlc_rm_keep": "Mantener el pack",
+  "dlc_rm_done": "{m} quitado. Su contenido volvió a los valores por defecto."
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Pandillas, reputación, dramas del instituto y misiones",

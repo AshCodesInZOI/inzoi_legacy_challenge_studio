@@ -378,7 +378,10 @@
   "load_sample": "サンプルを読み込む",
   "sample_loaded": "サンプルを読み込みました。元に戻すで自分のチャレンジに戻れます。",
   "dl_page": "このページをダウンロード",
-  "img_saved": "画像を保存しました。"
+  "img_saved": "画像を保存しました。",
+  "dlc_rm_p": "このチャレンジは次の場所でこのパックを使っています。外すと、それぞれ初期設定に戻ります：",
+  "dlc_rm_keep": "パックを残す",
+  "dlc_rm_done": "{m}を外しました。内容は初期設定に戻りました。"
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "グループ、評判、学校のドラマ、ミッション",

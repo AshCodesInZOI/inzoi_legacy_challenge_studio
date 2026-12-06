@@ -378,7 +378,10 @@
   "load_sample": "예시 불러오기",
   "sample_loaded": "예시를 불러왔어요. 되돌리기를 누르면 내 챌린지로 돌아가요.",
   "dl_page": "이 페이지 다운로드",
-  "img_saved": "이미지를 저장했어요."
+  "img_saved": "이미지를 저장했어요.",
+  "dlc_rm_p": "챌린지가 이 팩을 다음 위치에서 사용해요. 제거하면 각 항목이 기본값으로 돌아가요:",
+  "dlc_rm_keep": "팩 유지",
+  "dlc_rm_done": "{m} 제거됨. 내용이 기본값으로 돌아갔어요."
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "무리, 평판, 학교 드라마와 미션",

@@ -378,7 +378,10 @@
   "load_sample": "Carregar o exemplo",
   "sample_loaded": "Exemplo carregado. Clique em Desfazer para recuperar seu desafio.",
   "dl_page": "Baixar esta página",
-  "img_saved": "Imagem salva."
+  "img_saved": "Imagem salva.",
+  "dlc_rm_p": "Seu desafio usa este pacote nestes lugares. Se você removê-lo, cada um volta ao padrão:",
+  "dlc_rm_keep": "Manter o pacote",
+  "dlc_rm_done": "{m} removido. O conteúdo voltou ao padrão."
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Panelinhas, reputação, drama escolar e missões",

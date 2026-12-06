@@ -377,5 +377,8 @@
  "f_discord": "Join the Discord server",
  "mods_sel": "{n} mods turned on",
  "dl_page": "Download this page",
- "img_saved": "Image saved."
+ "img_saved": "Image saved.",
+ "dlc_rm_p": "Your challenge uses this pack in these places. If you remove it, each one goes back to its default:",
+ "dlc_rm_keep": "Keep the pack",
+ "dlc_rm_done": "{m} removed. Its content went back to the defaults."
 }

@@ -378,7 +378,10 @@
   "load_sample": "Carica l'esempio",
   "sample_loaded": "Esempio caricato. Premi Annulla per riavere la tua sfida.",
   "dl_page": "Scarica questa pagina",
-  "img_saved": "Immagine salvata."
+  "img_saved": "Immagine salvata.",
+  "dlc_rm_p": "La tua sfida usa questo pacchetto in questi punti. Se lo rimuovi, ognuno torna al valore predefinito:",
+  "dlc_rm_keep": "Tieni il pacchetto",
+  "dlc_rm_done": "{m} rimosso. I suoi contenuti sono tornati ai valori predefiniti."
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Bande, reputazione, drammi scolastici e missioni",
