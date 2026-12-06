@@ -76,7 +76,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--pink);outline:0}
   <a class="logo" href="#challenge"><img src="logo.svg" alt="" width="38" height="38"><span>inZOI <b>Legacy Challenge</b> Studio<small data-i="by_ash">by AshCodes</small></span></a>
   <nav class="tabs"><a href="#challenge" data-i="nav_ch">Challenge</a><a href="#generations" data-i="nav_gen">Generations</a><a href="#export" data-i="nav_exp">Export</a><a href="#community" data-i="nav_com">Community</a></nav>
   <div class="navr"><div class="langdd"><button type="button" class="langb" id="langBtn" data-a="langOpen" aria-haspopup="listbox" aria-expanded="false"></button><ul class="langl" id="langList" role="listbox" hidden></ul></div>
-  <div class="navb"><button class="btn" id="accb" data-a="acc" hidden>Sign in</button><button class="btn" id="undo" data-a="undo" data-i="undo" disabled>Undo</button><button class="btn" id="newb" data-a="new" data-i="new">New</button></div></div>
+  <div class="navb"><button class="btn" id="accb" data-a="acc" hidden>Sign in</button><button class="btn undob" id="undo" data-a="undo" data-ti="undo" title="Undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5 4 10l5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 10H14a5.5 5.5 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" id="newb" data-a="new" data-i="new">New</button></div></div>
 </div></header>
 
 <style>
@@ -148,7 +148,7 @@ label.l{display:block;font:600 15px Fredoka;margin-bottom:6px}
 .node.add .badge{background:var(--paper);border-style:dashed;color:var(--mute)}
 .gtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .gpill{display:inline-block;background:var(--c);border:2px solid var(--ink);border-radius:999px;padding:4px 16px;font:600 16px Fredoka;color:#4a3846}
-.gtools{display:flex;gap:6px;flex-wrap:wrap}.gtools .btn.gdice{padding:0 8px}.gdice-i{display:inline-block;width:26px;height:26px}.gdice:hover .gdice-i{transform:rotate(-14deg)}.gdice-i{transition:transform .2s}.gtools .btn{min-height:38px;padding:0 12px;font-size:14px;box-shadow:none;border-color:var(--line)}
+.undob{padding:0 12px;display:inline-flex;align-items:center;justify-content:center}.undob svg{display:block}.gtools{display:flex;gap:6px;flex-wrap:wrap}.gtools .btn.gdice{padding:0 8px}.gdice-i{display:inline-block;width:26px;height:26px}.gdice:hover .gdice-i{transform:rotate(-14deg)}.gdice-i{transition:transform .2s}.gtools .btn{min-height:38px;padding:0 12px;font-size:14px;box-shadow:none;border-color:var(--line)}
 .gname{font:700 clamp(28px,4.4vw,42px)/1.1 Fredoka;color:var(--pinkd);border:0;border-bottom:3px dashed var(--line);border-radius:0;background:none;padding:6px 0;margin-top:14px}
 .sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .sw button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--c);cursor:var(--hand);min-height:0}
@@ -489,7 +489,7 @@ function warns(g){const w=[],c=CITIES.find(x=>x[0]===g.city);if(c&&c[1]&&!S.dlc[
 const FL=window.LEGACY_FLAGS||{};
 function rLang(){const b=$('langBtn'),n=(LANGS.find(x=>x[0]===lang)||LANGS[0])[1];b.innerHTML=`${FL[lang]||''}<span>${lang.toUpperCase()}</span>`;b.setAttribute('aria-label','Language: '+n);b.title=n;$('langList').innerHTML=LANGS.map(([c,nm])=>`<li><button type="button" class="${c===lang?'on':''}" data-a="lang" data-v="${c}" role="option" aria-selected="${c===lang}" lang="${LOC[c]}">${FL[c]||''}<span>${nm}</span></button></li>`).join('')}
 const langOpen=o=>{$('langList').hidden=!o;$('langBtn').setAttribute('aria-expanded',o)};
-function i18n(){document.documentElement.lang=LOC[lang]||lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));rLang();$('author').placeholder=t('author_l')}
+function i18n(){document.documentElement.lang=LOC[lang]||lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ti]').forEach(e=>{e.title=t(e.dataset.ti);e.setAttribute('aria-label',t(e.dataset.ti))});document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));rLang();$('author').placeholder=t('author_l')}
 function rCh(){
  $('title').value=S.title;$('author').value=S.author;$('summary').value=S.summary;
  $('diff').innerHTML=DIFFS.map(d=>`<button class="pill ${S.diff===d?'on':''}" data-a="diff" data-v="${d}" aria-pressed="${S.diff===d}">${t(d)}</button>`).join('');
