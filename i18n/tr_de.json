@@ -381,7 +381,8 @@
   "img_saved": "Bild gespeichert.",
   "dlc_rm_p": "Deine Challenge nutzt dieses Pack an diesen Stellen. Wenn du es entfernst, wird alles auf den Standard zurückgesetzt:",
   "dlc_rm_keep": "Pack behalten",
-  "dlc_rm_done": "{m} entfernt. Die Inhalte sind wieder auf Standard."
+  "dlc_rm_done": "{m} entfernt. Die Inhalte sind wieder auf Standard.",
+  "rand_gen": "Diese Generation auswürfeln"
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Cliquen, Ruf, Schuldrama und Missionen",

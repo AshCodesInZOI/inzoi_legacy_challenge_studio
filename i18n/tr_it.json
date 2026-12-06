@@ -381,7 +381,8 @@
   "img_saved": "Immagine salvata.",
   "dlc_rm_p": "La tua sfida usa questo pacchetto in questi punti. Se lo rimuovi, ognuno torna al valore predefinito:",
   "dlc_rm_keep": "Tieni il pacchetto",
-  "dlc_rm_done": "{m} rimosso. I suoi contenuti sono tornati ai valori predefiniti."
+  "dlc_rm_done": "{m} rimosso. I suoi contenuti sono tornati ai valori predefiniti.",
+  "rand_gen": "Generazione casuale"
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "Bande, reputazione, drammi scolastici e missioni",

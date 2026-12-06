@@ -381,7 +381,8 @@
   "img_saved": "图片已保存。",
   "dlc_rm_p": "你的挑战在以下位置使用了这个扩展包。移除后，每一项都会恢复默认：",
   "dlc_rm_keep": "保留扩展包",
-  "dlc_rm_done": "已移除 {m}。其内容已恢复默认。"
+  "dlc_rm_done": "已移除 {m}。其内容已恢复默认。",
+  "rand_gen": "随机生成这一代"
  },
  "mods": {
   "Cliques, reputation, school drama and missions": "小团体、声望、校园风波和任务",

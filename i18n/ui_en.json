@@ -380,5 +380,6 @@
  "img_saved": "Image saved.",
  "dlc_rm_p": "Your challenge uses this pack in these places. If you remove it, each one goes back to its default:",
  "dlc_rm_keep": "Keep the pack",
- "dlc_rm_done": "{m} removed. Its content went back to the defaults."
+ "dlc_rm_done": "{m} removed. Its content went back to the defaults.",
+ "rand_gen": "Randomize this generation"
 }
