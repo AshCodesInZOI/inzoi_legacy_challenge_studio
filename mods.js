@@ -98,6 +98,47 @@
         ls_dates: { i: 'flower', f: '#f7b6e8', p: { n: 3 }, t: { en: 'Go on {n} dates', fr: 'Aller à {n} rendez-vous' }, n: { en: 'Dates', fr: 'Rendez-vous' } },
         ls_official: { i: 'ring', f: '#d5b8ff', p: {}, t: { en: 'Make it official', fr: 'Officialiser la relation' }, n: { en: 'Make it official', fr: 'Officialiser' } }
       }
+    },
+    {
+      id: 'aom', name: 'inZOI Age of Magic', by: 'Quinn’s Ideas', url: 'https://www.curseforge.com/inzoi/mods/inzoi-age-of-magic-witchcraft',
+      desc: { en: 'Witches, spells, potions, covens and bloodlines', fr: 'Sorcières, sorts, potions, cercles et lignées' },
+      skills: [{ id: 'QIWC_Spellcasting', en: 'Spellcasting' }, { id: 'QIWC_Alchemy', en: 'Alchemy' }, { id: 'QIWC_SupernaturalHistory', en: 'Supernatural History' }],
+      ambitions: { 'Age of Magic': ['Arcane Mastery', 'Master Alchemist', 'Rise of the Supreme'] },
+      ambIds: { 'Arcane Mastery': 'AOM_ArcaneMastery', 'Master Alchemist': 'AOM_MasterAlchemist', 'Rise of the Supreme': 'AOM_RiseOfTheSupreme' },
+      goals: {
+        aom_witch: { i: 'sparkle', f: '#d5b8ff', p: {}, t: { en: 'Become a witch', fr: 'Devenir sorcier·ère' }, n: { en: 'Witch', fr: 'Sorcellerie' } },
+        aom_bloodline: { i: 'crown', f: '#cdb8ff', p: { line: 'Ancient Bloodline' }, opts: { line: [['Natural Witch', 'Sorcellerie naturelle'], ['Old Bloodline', 'Lignée ancienne'], ['Ancient Bloodline', 'Lignée millénaire']] },
+          t: { en: 'Carry the magic of the family: {line}', fr: 'Porter la magie de la famille : {line}' }, n: { en: 'Magic bloodline', fr: 'Lignée magique' } },
+        aom_coven: { i: 'people', f: '#b9c4ff', p: {}, t: { en: 'Found a coven', fr: 'Fonder un cercle de sorcellerie' }, n: { en: 'Coven founder', fr: 'Fondation d’un cercle' } }
+      }
+    },
+    {
+      id: 'zw_pets', name: 'ZoiWorks Pets', by: 'ZoiWorks', url: 'https://www.curseforge.com/inzoi/script-mod/zoiworks-pets',
+      desc: { en: 'Dogs and cats you create, play, walk and feed', fr: 'Chiens et chats à créer, jouer, promener et nourrir' },
+      goals: {
+        zp_pets: { i: 'heart', f: '#ffcf9e', p: { n: 1 }, max: { n: 6 }, t: { en: 'Have {n} pets in the household', fr: 'Avoir {n} animaux dans le foyer' }, n: { en: 'Pets', fr: 'Animaux de compagnie' } },
+        zp_train: { i: 'star', f: '#ffe58f', p: { skill: 'Tricks', n: 5 }, max: { n: 5 }, opts: { skill: [['Obedience', 'Obéissance'], ['House Training', 'Propreté'], ['Tricks', 'Tours']] },
+          t: { en: 'Train a pet to {skill} level {n}', fr: 'Entraîner un animal : {skill} niveau {n}' }, n: { en: 'Pet training', fr: 'Dressage' } }
+      }
+    },
+    {
+      id: 'qfl', name: 'Quinn’s Farm Life', by: 'Quinn’s Ideas', url: 'https://www.curseforge.com/inzoi/mod/quinns-farm-life',
+      desc: { en: 'Farm animals, pens, coops and stables', fr: 'Animaux de ferme, enclos, poulaillers et écuries' },
+      goals: {
+        qfl_animals: { i: 'house', f: '#b8e6c1', p: { n: 3 }, max: { n: 30 }, t: { en: 'Raise {n} farm animals at home', fr: 'Élever {n} animaux de ferme à la maison' }, n: { en: 'Farm animals', fr: 'Animaux de ferme' } },
+        qfl_kind: { i: 'flower', f: '#d9f2c4', p: { animal: 'Cow' }, opts: { animal: [['Cow', 'Vache'], ['Chicken', 'Poule'], ['Pig', 'Cochon'], ['Horse', 'Cheval'], ['Sheep', 'Mouton'], ['Rabbit', 'Lapin']] },
+          t: { en: 'Raise a farm animal: {animal}', fr: 'Élever un animal de ferme : {animal}' }, n: { en: 'Farm animal', fr: 'Animal de ferme' } }
+      }
+    },
+    {
+      id: 'carechart', name: 'CareChart', by: 'AlyKat', url: '',
+      desc: { en: 'A patient portal on the phone: visits, care, therapy and recovery', fr: 'Un portail santé sur le téléphone : visites, soins, thérapie et rétablissement' },
+      goals: {
+        cc_clean: { i: 'heart', f: '#b8e6c1', p: {}, t: { en: 'Get a clean bill of health', fr: 'Obtenir un bilan de santé parfait' }, n: { en: 'Clean bill of health', fr: 'Bilan de santé' } },
+        cc_give: { i: 'people', f: '#ffc6e0', p: {}, t: { en: 'Make a difference by giving back', fr: 'Faire la différence en donnant de son temps' }, n: { en: 'Giving back', fr: 'Engagement solidaire' } },
+        cc_therapy: { i: 'note', f: '#a8dcf0', p: {}, t: { en: 'Feel better thanks to therapy', fr: 'Aller mieux grâce à la thérapie' }, n: { en: 'Therapy', fr: 'Thérapie' } },
+        cc_recovery: { i: 'star', f: '#ffe58f', p: {}, t: { en: 'Reach a recovery milestone', fr: 'Franchir une étape de rétablissement' }, n: { en: 'Recovery', fr: 'Rétablissement' } }
+      }
     }
   ];
 })();
