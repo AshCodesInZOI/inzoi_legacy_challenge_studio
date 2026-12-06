@@ -131,7 +131,7 @@
       }
     },
     {
-      id: 'carechart', name: 'CareChart', by: 'AlyKat', url: 'https://www.nexusmods.com/inzoi/mods/1899',
+      id: 'carechart', name: 'CareChart', by: 'AlyKat', adult: true, url: 'https://www.nexusmods.com/inzoi/mods/1899',
       desc: { en: 'A patient portal on the phone: visits, care, therapy and recovery', fr: 'Un portail santé sur le téléphone : visites, soins, thérapie et rétablissement' },
       goals: {
         cc_clean: { i: 'heart', f: '#b8e6c1', p: {}, t: { en: 'Get a clean bill of health', fr: 'Obtenir un bilan de santé parfait' }, n: { en: 'Clean bill of health', fr: 'Bilan de santé' } },
@@ -141,7 +141,7 @@
       }
     },
     {
-      id: 'velvet', name: 'VelvetZoi', by: 'VelvetZoi', url: 'https://www.nexusmods.com/inzoi/mods/1804',
+      id: 'velvet', name: 'VelvetZoi', by: 'VelvetZoi', adult: true, url: 'https://www.nexusmods.com/inzoi/mods/1804',
       desc: { en: 'Intimacy, escort and dancer careers (adult mod)', fr: 'Intimité, carrières d’escorte et de danse (mod pour adultes)' },
       chars: ['Seductive', 'Lustful', 'Prude'],
       charIds: { Seductive: 'VZ_Char_Seductive', Lustful: 'VZ_Char_Lustful', Prude: 'VZ_Char_Reserved' },
