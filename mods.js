@@ -129,31 +129,6 @@
         qfl_kind: { i: 'flower', f: '#d9f2c4', p: { animal: 'Cow' }, opts: { animal: [['Cow', 'Vache'], ['Chicken', 'Poule'], ['Pig', 'Cochon'], ['Horse', 'Cheval'], ['Sheep', 'Mouton'], ['Rabbit', 'Lapin']] },
           t: { en: 'Raise a farm animal: {animal}', fr: 'Élever un animal de ferme : {animal}' }, n: { en: 'Farm animal', fr: 'Animal de ferme' } }
       }
-    },
-    {
-      id: 'carechart', name: 'CareChart', by: 'AlyKat', adult: true, url: 'https://www.nexusmods.com/inzoi/mods/1899',
-      desc: { en: 'A patient portal on the phone: visits, care, therapy and recovery', fr: 'Un portail santé sur le téléphone : visites, soins, thérapie et rétablissement' },
-      goals: {
-        cc_clean: { i: 'heart', f: '#b8e6c1', p: {}, t: { en: 'Get a clean bill of health', fr: 'Obtenir un bilan de santé parfait' }, n: { en: 'Clean bill of health', fr: 'Bilan de santé' } },
-        cc_give: { i: 'people', f: '#ffc6e0', p: {}, t: { en: 'Make a difference by giving back', fr: 'Faire la différence en donnant de son temps' }, n: { en: 'Giving back', fr: 'Engagement solidaire' } },
-        cc_therapy: { i: 'note', f: '#a8dcf0', p: {}, t: { en: 'Feel better thanks to therapy', fr: 'Aller mieux grâce à la thérapie' }, n: { en: 'Therapy', fr: 'Thérapie' } },
-        cc_recovery: { i: 'star', f: '#ffe58f', p: {}, t: { en: 'Reach a recovery milestone', fr: 'Franchir une étape de rétablissement' }, n: { en: 'Recovery', fr: 'Rétablissement' } }
-      }
-    },
-    {
-      id: 'velvet', name: 'VelvetZoi', by: 'VelvetZoi', adult: true, url: 'https://www.nexusmods.com/inzoi/mods/1804',
-      desc: { en: 'Intimacy, escort and dancer careers (adult mod)', fr: 'Intimité, carrières d’escorte et de danse (mod pour adultes)' },
-      chars: ['Seductive', 'Lustful', 'Prude'],
-      charIds: { Seductive: 'VZ_Char_Seductive', Lustful: 'VZ_Char_Lustful', Prude: 'VZ_Char_Reserved' },
-      skills: [{ id: 'VZ_Sex', en: 'Sex' }],
-      ambitions: { 'Velvet': ['Velvet Muse', 'Pole Queen'] },
-      ambIds: { 'Velvet Muse': 'VZ_Amb_VelvetMuse', 'Pole Queen': 'VZ_Amb_PoleQueen' },
-      goals: {
-        vz_trait: { i: 'sparkle', f: '#f7b6e8', p: { trait: 'Silver Tongue' }, opts: { trait: [['Escort', 'Escorte'], ['Silver Tongue', 'Langue d’argent'], ['Velvet Touch', 'Toucher de velours'], ['Seasoned Escort', 'Escorte expérimentée'], ['Insatiable', 'Insatiable'], ['Stripper', 'Strip-teaseuse'], ['Sex Legend', 'Légende du sexe']] },
-          t: { en: 'Earn the {trait} trait', fr: 'Gagner le trait {trait}' }, n: { en: 'Velvet trait', fr: 'Trait de Velvet' } },
-        vz_served: { i: 'people', f: '#ffc6e0', p: { n: 10 }, t: { en: 'Serve {n} clients', fr: 'Recevoir {n} clients' }, n: { en: 'Clients served', fr: 'Clients reçus' } },
-        vz_earned: { i: 'coin', f: '#ffe58f', p: { amount: 5000 }, t: { en: 'Earn {amount} Meow with Velvet work', fr: 'Gagner {amount} Meow avec le travail de Velvet' }, n: { en: 'Velvet earnings', fr: 'Gains de Velvet' } }
-      }
     }
   ];
 })();
